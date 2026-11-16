@@ -39,5 +39,8 @@ Tests: `php artisan test` (factors, pages, labels) and `npm run test:js` (calcul
 
 - [ ] Install the PHP sqlite driver (`php8.3-sqlite3`) so the 12 database-backed tests run locally
 - [ ] Remove password hashes already stored in `audit_logs` before the Auditable fix
-- [ ] Add the missing social preview images (`public/images/og-image.jpg`, `twitter-image.jpg`)
-- [ ] Add a privacy policy page (required for AdSense)
+- [x] Social preview images added (`public/images/og-image.jpg`, `twitter-image.jpg`); they show the calculator count, so regenerate them when it changes a lot
+- [ ] Publish the privacy, cookies, terms and disclaimer texts (`resources/legal/solvekit/`) on legal.duodev.in, then set the `LEGAL_*_URL` settings so the footer links to them (steps in `DEPLOY.md`; required for AdSense)
+- [ ] Set up Google's consent message in AdSense for EEA, UK and Swiss visitors (the site has no cookie consent prompt of its own)
+- [ ] Create the SolveKit product and API token in DD Management and set `DD_MANAGEMENT_API_TOKEN` (steps in `DEPLOY.md` section 3); until then forms wait in the outbox and the blog is hidden
+- [ ] Decide retention for SolveKit's local copies of forms and for star ratings (no automatic deletion yet)
