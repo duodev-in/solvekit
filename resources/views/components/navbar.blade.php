@@ -42,7 +42,7 @@ foreach ($sections as $section) {
                 </div>
                 <div class="min-w-0">
                     <p class="truncate text-sm font-semibold leading-tight tracking-tight text-slate-900 sm:text-base">SolveKit</p>
-                    <p class="hidden truncate text-[10px] text-slate-500 xl:block">Professional Calculation Tools</p>
+                    <p class="hidden truncate text-[10px] text-slate-500 xl:block">{{ number_format($calculatorCount) }} free calculators</p>
                 </div>
             </a>
 
@@ -76,7 +76,7 @@ foreach ($sections as $section) {
                                     @if($navSection['active']) aria-current="page" @endif
                                 >
                                     <span class="truncate">{{ $navSection['label'] }}</span>
-                                    <span class="ml-2 inline-flex items-center rounded-full bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold text-slate-500">{{ $navSection['count'] }}</span>
+                                    <span class="ml-2 inline-flex items-center rounded-full bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold text-slate-500">{{ number_format($navSection['count']) }}</span>
                                 </a>
                             @endforeach
                         </div>
@@ -112,31 +112,34 @@ foreach ($sections as $section) {
                             </div>
 
                             <a
-                                href="{{ route('conversion.index') }}"
+                                href="{{ route('home') }}#sections"
                                 class="mt-1 flex items-center justify-between rounded-lg border border-slate-200 bg-slate-50 px-2 py-1.5 text-[13px] font-medium text-slate-700 transition-colors duration-200 hover:bg-slate-100"
                             >
                                 <span>View all calculators</span>
-                                <span class="text-[11px] text-slate-500">{{ $calculatorCount }}</span>
+                                <span class="text-[11px] text-slate-500">{{ number_format($calculatorCount) }}</span>
                             </a>
                         </div>
                     </div>
                 </div>
             </nav>
 
-            <div class="hidden lg:flex items-center gap-2 whitespace-nowrap">
-                <span class="hidden xl:inline-flex rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-[11px] font-semibold text-slate-600">{{ $calculatorCount }} calculators</span>
-                <a
-                    href="{{ route('conversion.index') }}"
-                    class="hidden xl:inline-flex items-center rounded-lg bg-blue-600 px-3 py-1.5 text-[13px] font-semibold text-white shadow-sm transition-colors duration-200 hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
-                >
-                    Browse Tools
-                    <svg class="ml-1 h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                    </svg>
-                </a>
+            <div class="hidden min-w-0 flex-1 items-center justify-end gap-2 lg:flex">
+                <x-tool-search id="nav-search" class="w-full max-w-xs" placeholder="Search {{ number_format($calculatorCount) }} calculators" />
             </div>
 
-            <div class="lg:hidden">
+            <div class="flex items-center gap-2 lg:hidden">
+                <button
+                    type="button"
+                    data-search-toggle
+                    class="inline-flex items-center justify-center rounded-lg border border-slate-200 bg-white p-1.5 text-slate-500 transition-colors duration-200 hover:bg-slate-50 hover:text-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+                    aria-controls="mobile-search"
+                    aria-expanded="false"
+                >
+                    <span class="sr-only">Search calculators</span>
+                    <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z"></path>
+                    </svg>
+                </button>
                 <button
                     type="button"
                     id="mobile-menu-button"
@@ -153,6 +156,10 @@ foreach ($sections as $section) {
                     </svg>
                 </button>
             </div>
+        </div>
+
+        <div id="mobile-search" hidden class="border-t border-slate-200 py-2 lg:hidden">
+            <x-tool-search id="nav-search-mobile" placeholder="Search {{ number_format($calculatorCount) }} calculators" />
         </div>
 
         <div id="mobile-menu" class="hidden border-t border-slate-200 pb-3 lg:hidden">
@@ -205,10 +212,10 @@ foreach ($sections as $section) {
                 </div>
 
                 <a
-                    href="{{ route('conversion.index') }}"
+                    href="{{ route('home') }}#sections"
                     class="mt-1.5 block rounded-lg bg-blue-600 px-3 py-1.5 text-center text-[13px] font-semibold text-white transition-colors duration-200 hover:bg-blue-700"
                 >
-                    Browse All {{ $calculatorCount }} Calculators
+                    Browse All {{ number_format($calculatorCount) }} Calculators
                 </a>
             </div>
         </div>

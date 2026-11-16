@@ -1,195 +1,374 @@
-<x-app-layout 
-    title="SolveKit - Professional Calculation Tools"
-    description="Professional-grade calculators for conversions, construction, finance, and more. Trusted by engineers, scientists, and professionals worldwide."
+@php
+    $total = number_format($totalCalculators);
+    $firstQuantity = $converter->first();
+
+    $schemas = [
+        [
+            '@context' => 'https://schema.org',
+            '@type' => 'WebSite',
+            'name' => 'SolveKit',
+            'url' => url('/'),
+            'description' => "{$total} free online calculators and converters in {$sections->count()} subjects.",
+        ],
+        [
+            '@context' => 'https://schema.org',
+            '@type' => 'ItemList',
+            'name' => 'SolveKit calculator sections',
+            'itemListElement' => $sections->map(fn ($section, $index) => [
+                '@type' => 'ListItem',
+                'position' => $index + 1,
+                'name' => $section['title'],
+                'url' => $section['url'],
+            ])->all(),
+        ],
+    ];
+@endphp
+
+<x-app-layout
+    title="SolveKit - {{ $total }} Free Online Calculators and Converters"
+    description="{{ $total }} free calculators for finance, math, physics, health, construction, cooking, unit conversion and more. Search, enter your numbers and see how each answer is worked out. No sign-up."
 >
-    <!-- Hero Section -->
-    <section class="bg-gradient-to-br from-primary-50 via-white to-blue-50 py-20">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center">
-                <div class="mb-8">
-                    <div class="inline-flex items-center justify-center w-20 h-20 bg-primary-100 rounded-full mb-6">
-                        <svg class="w-12 h-12 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
-                        </svg>
-                    </div>
-                </div>
-                
-                <h1 class="text-5xl md:text-6xl font-bold text-gray-900 mb-6 leading-tight">
-                    Professional
-                    <span class="text-primary-600 block">Calculation Tools</span>
+    @push('head')
+        @foreach($schemas as $schema)
+            <script type="application/ld+json">{!! json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
+        @endforeach
+    @endpush
+
+    {{-- Hero: search on the left, a working converter on the right --}}
+    <section class="home-hero relative isolate bg-slate-950 text-white">
+        <div class="home-hero-grid pointer-events-none absolute inset-0 -z-10" aria-hidden="true"></div>
+
+        {{-- Plotted curve and drifting shapes. Decorative only. --}}
+        <svg class="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-32 w-full text-primary-500 sm:h-44" viewBox="0 0 1200 300" fill="none" preserveAspectRatio="none" aria-hidden="true">
+            <path class="home-curve" pathLength="1" d="M0 230 C 150 230, 210 70, 360 70 S 570 230, 720 230 S 930 40, 1080 40 S 1180 120, 1200 140" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.35" vector-effect="non-scaling-stroke" />
+            <path d="M0 230 C 150 230, 210 70, 360 70 S 570 230, 720 230 S 930 40, 1080 40 S 1180 120, 1200 140 L1200 300 L0 300 Z" fill="currentColor" opacity="0.05" />
+        </svg>
+        <svg class="home-float pointer-events-none absolute left-[6%] top-10 -z-10 hidden h-16 w-16 text-slate-700 lg:block" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <circle cx="32" cy="32" r="26" /><path d="M32 32L52 20M32 32v26" stroke-linecap="round" />
+        </svg>
+        <svg class="home-float home-float-slow pointer-events-none absolute right-[4%] top-16 -z-10 hidden h-14 w-14 text-slate-700 xl:block" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M8 54L32 10l24 44H8z" stroke-linejoin="round" /><path d="M32 10v44" stroke-dasharray="3 4" />
+        </svg>
+
+        <div class="mx-auto grid max-w-7xl gap-10 px-4 pb-16 pt-12 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8 lg:pb-28 lg:pt-20">
+            <div class="min-w-0 lg:col-span-7">
+                <p class="home-rise inline-flex items-center gap-2 rounded-full border border-slate-700 bg-slate-900/70 px-3 py-1 text-xs font-medium text-slate-300">
+                    <span class="relative flex h-2 w-2" aria-hidden="true">
+                        <span class="home-ping absolute inline-flex h-full w-full rounded-full bg-primary-500"></span>
+                        <span class="relative inline-flex h-2 w-2 rounded-full bg-primary-500"></span>
+                    </span>
+                    Free to use. No account needed.
+                </p>
+
+                <h1 class="home-rise home-rise-1 mt-5 text-4xl font-bold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl">
+                    The right calculator,<br class="hidden sm:block">
+                    <span class="text-primary-500">found in seconds.</span>
                 </h1>
-                
-                <p class="text-xl text-gray-600 mb-8 max-w-3xl mx-auto leading-relaxed">
-                    Precision-engineered calculators for engineers, scientists, and technical professionals. 
-                    Accurate, fast, and reliable tools for all your professional needs.
+
+                <p class="home-rise home-rise-2 mt-5 max-w-xl text-base leading-7 text-slate-300 sm:text-lg">
+                    SolveKit has {{ $total }} free calculators across {{ $sections->count() }} subjects, from mortgages and BMI to matrices and concrete. Type what you need, enter your numbers, and see how the answer is worked out.
                 </p>
-                
-                <div class="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
-                    <a href="#categories" 
-                       class="bg-primary-600 text-white px-8 py-4 rounded-lg shadow-lg hover:bg-primary-700 transition-all duration-200 font-semibold text-lg transform hover:scale-105 inline-flex items-center">
-                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
-                        </svg>
-                        Explore Tools
-                    </a>
-                    <a href="{{ route('feature-request.create') }}" 
-                       class="border-2 border-primary-600 text-primary-600 px-8 py-4 rounded-lg hover:bg-primary-50 transition-all duration-200 font-semibold text-lg inline-flex items-center">
-                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8h-16"></path>
-                        </svg>
-                        Request a feature
-                    </a>
+
+                <div class="home-rise home-rise-3 mt-8 max-w-xl">
+                    <x-tool-search id="hero-search" size="large" placeholder="Search {{ $total }} calculators" />
+
+                    @if($searchExamples !== [])
+                        <div class="mt-4 flex flex-wrap items-center gap-2 text-sm">
+                            <span class="text-slate-400">Try</span>
+                            @foreach($searchExamples as $example)
+                                <button type="button" data-search-example="{{ $example }}" data-search-target="hero-search" class="rounded-full border border-slate-700 px-3 py-1 text-slate-200 transition-colors duration-200 hover:border-primary-500 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500">{{ $example }}</button>
+                            @endforeach
+                        </div>
+                    @endif
                 </div>
 
-                <!-- Trust Indicators -->
-                <div class="bg-white rounded-2xl shadow-lg p-8 max-w-4xl mx-auto">
-                    <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
-                        <div class="text-center">
-                            <div class="text-3xl font-bold text-primary-600 mb-2">100+</div>
-                            <div class="text-sm text-gray-600">Professional Tools</div>
-                        </div>
-                        <div class="text-center">
-                            <div class="text-3xl font-bold text-primary-600 mb-2">99.9%</div>
-                            <div class="text-sm text-gray-600">Accuracy Rate</div>
-                        </div>
-                        <div class="text-center">
-                            <div class="text-3xl font-bold text-primary-600 mb-2">24/7</div>
-                            <div class="text-sm text-gray-600">Available</div>
-                        </div>
-                        <div class="text-center">
-                            <div class="text-3xl font-bold text-primary-600 mb-2">Free</div>
-                            <div class="text-sm text-gray-600">Always</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-<!-- Categories Section -->
-<section id="categories" class="py-20 bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-16">
-            <h2 class="text-4xl font-bold text-gray-900 mb-4">Choose Your Category</h2>
-            <p class="text-xl text-gray-600 max-w-3xl mx-auto">
-                Professional calculation tools organized by industry and use case
-            </p>
-        </div>
-
-        @php
-            /*
-             * One card per calculator section. Colour classes are written out in full so Tailwind keeps them.
-             * Icons are 24 × 24 outline paths.
-             */
-            $sections = [
-                ['config' => 'conversion', 'route' => 'conversion.index', 'title' => 'Conversion Tools', 'description' => 'Professional unit conversion calculators for engineering and scientific applications.', 'icon' => 'M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4', 'border' => 'hover:border-blue-300', 'badge' => 'bg-blue-100 group-hover:bg-blue-200', 'tint' => 'text-blue-600', 'link' => 'text-blue-600 group-hover:text-blue-700'],
-                ['config' => 'biology', 'route' => 'biology.index', 'title' => 'Biology & Nature', 'description' => 'Gardening, trees, laboratory, genetics, animal and livestock calculators.', 'icon' => 'M5 21c.5-8.5 6-14.5 15-16-.5 9-6.5 14.5-15 16zm0 0l7-7', 'border' => 'hover:border-lime-300', 'badge' => 'bg-lime-100 group-hover:bg-lime-200', 'tint' => 'text-lime-600', 'link' => 'text-lime-600 group-hover:text-lime-700'],
-                ['config' => 'chemistry', 'route' => 'chemistry.index', 'title' => 'Chemistry', 'description' => 'Stoichiometry, solutions, reactions, thermodynamics and physical chemistry.', 'icon' => 'M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z', 'border' => 'hover:border-cyan-300', 'badge' => 'bg-cyan-100 group-hover:bg-cyan-200', 'tint' => 'text-cyan-600', 'link' => 'text-cyan-600 group-hover:text-cyan-700'],
-                ['config' => 'construction', 'route' => 'construction.index', 'title' => 'Construction', 'description' => 'Concrete, lumber, roofing, stairs, tanks, fasteners and electrical calculators.', 'icon' => 'M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4', 'border' => 'hover:border-orange-300', 'badge' => 'bg-orange-100 group-hover:bg-orange-200', 'tint' => 'text-orange-600', 'link' => 'text-orange-600 group-hover:text-orange-700'],
-                ['config' => 'ecology', 'route' => 'ecology.index', 'title' => 'Ecology', 'description' => 'Carbon footprint, renewable energy and sustainable living calculators.', 'icon' => 'M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z', 'border' => 'hover:border-emerald-300', 'badge' => 'bg-emerald-100 group-hover:bg-emerald-200', 'tint' => 'text-emerald-600', 'link' => 'text-emerald-600 group-hover:text-emerald-700'],
-                ['config' => 'everyday', 'route' => 'everyday.index', 'title' => 'Everyday Life', 'description' => 'Dates and times, transport, clothing, the home, work, school and leisure.', 'icon' => 'M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6', 'border' => 'hover:border-amber-300', 'badge' => 'bg-amber-100 group-hover:bg-amber-200', 'tint' => 'text-amber-600', 'link' => 'text-amber-600 group-hover:text-amber-700'],
-                ['config' => 'finance', 'route' => 'finance.index', 'title' => 'Finance', 'description' => 'Loans, mortgages, savings, investing, retirement, tax and business planning.', 'icon' => 'M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z', 'border' => 'hover:border-green-300', 'badge' => 'bg-green-100 group-hover:bg-green-200', 'tint' => 'text-green-600', 'link' => 'text-green-600 group-hover:text-green-700'],
-                ['config' => 'food', 'route' => 'food.index', 'title' => 'Food & Cooking', 'description' => 'Cups to grams, recipe and baking maths, drinks, party planning and food safety.', 'icon' => 'M21 15.546c-.523 0-1.046.151-1.5.454a2.704 2.704 0 01-3 0 2.704 2.704 0 00-3 0 2.704 2.704 0 01-3 0 2.704 2.704 0 00-3 0 2.704 2.704 0 01-3 0 2.701 2.701 0 00-1.5-.454M9 6v2m3-2v2m3-2v2M9 3h.01M12 3h.01M15 3h.01M21 21v-7a2 2 0 00-2-2H5a2 2 0 00-2 2v7h18zm-3-9v-2a2 2 0 00-2-2H8a2 2 0 00-2 2v2h12z', 'border' => 'hover:border-rose-300', 'badge' => 'bg-rose-100 group-hover:bg-rose-200', 'tint' => 'text-rose-600', 'link' => 'text-rose-600 group-hover:text-rose-700'],
-                ['config' => 'health', 'route' => 'health.index', 'title' => 'Health & Fitness', 'description' => 'Body measurements, nutrition, pregnancy, sleep and validated clinical scores.', 'icon' => 'M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z', 'border' => 'hover:border-red-300', 'badge' => 'bg-red-100 group-hover:bg-red-200', 'tint' => 'text-red-600', 'link' => 'text-red-600 group-hover:text-red-700'],
-                ['config' => 'math', 'route' => 'math.index', 'title' => 'Math', 'description' => 'Percentages, fractions, algebra, geometry, trigonometry, matrices and more.', 'icon' => 'M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z', 'border' => 'hover:border-purple-300', 'badge' => 'bg-purple-100 group-hover:bg-purple-200', 'tint' => 'text-purple-600', 'link' => 'text-purple-600 group-hover:text-purple-700'],
-                ['config' => 'physics', 'route' => 'physics.index', 'title' => 'Physics', 'description' => 'Motion, energy, waves, light, electricity, fluids, heat and quantum physics.', 'icon' => 'M13 10V3L4 14h7v7l9-11h-7z', 'border' => 'hover:border-indigo-300', 'badge' => 'bg-indigo-100 group-hover:bg-indigo-200', 'tint' => 'text-indigo-600', 'link' => 'text-indigo-600 group-hover:text-indigo-700'],
-                ['config' => 'sports', 'route' => 'sports.index', 'title' => 'Sports', 'description' => 'Cricket, baseball, running, cycling, swimming, strength and scoring.', 'icon' => 'M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9', 'border' => 'hover:border-sky-300', 'badge' => 'bg-sky-100 group-hover:bg-sky-200', 'tint' => 'text-sky-600', 'link' => 'text-sky-600 group-hover:text-sky-700'],
-                ['config' => 'statistics', 'route' => 'statistics.index', 'title' => 'Statistics', 'description' => 'Probability, distributions, hypothesis tests, p-values and regression.', 'icon' => 'M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z', 'border' => 'hover:border-violet-300', 'badge' => 'bg-violet-100 group-hover:bg-violet-200', 'tint' => 'text-violet-600', 'link' => 'text-violet-600 group-hover:text-violet-700'],
-                ['config' => 'technology', 'route' => 'technology.index', 'title' => 'Technology', 'description' => 'Encoders and hashes, electronics, networking, photography, video and music.', 'icon' => 'M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z', 'border' => 'hover:border-slate-300', 'badge' => 'bg-slate-100 group-hover:bg-slate-200', 'tint' => 'text-slate-600', 'link' => 'text-slate-600 group-hover:text-slate-700'],
-                ['config' => 'other', 'route' => 'other.index', 'title' => 'Other', 'description' => 'Education, video games, logistics, holidays, earth and weather, and more.', 'icon' => 'M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z', 'border' => 'hover:border-teal-300', 'badge' => 'bg-teal-100 group-hover:bg-teal-200', 'tint' => 'text-teal-600', 'link' => 'text-teal-600 group-hover:text-teal-700'],
-            ];
-        @endphp
-        <div class="mx-auto flex max-w-5xl flex-wrap justify-center gap-8">
-            @foreach($sections as $section)
-                @continue(! Route::has($section['route']))
-                <a href="{{ route($section['route']) }}" class="group w-full md:w-80 bg-white border border-gray-200 rounded-xl p-6 {{ $section['border'] }} hover:shadow-lg transition-all duration-200 transform hover:scale-105">
-                    <div class="text-center">
-                        <div class="inline-flex items-center justify-center w-12 h-12 {{ $section['badge'] }} rounded-lg mb-4 transition-colors duration-200">
-                            <svg class="w-6 h-6 {{ $section['tint'] }}" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="{{ $section['icon'] }}"></path>
-                            </svg>
-                        </div>
-                        <h3 class="text-lg font-semibold text-gray-900 mb-2">{{ $section['title'] }}</h3>
-                        <p class="text-gray-600 text-sm mb-4">{{ $section['description'] }}</p>
-                        <div class="inline-flex items-center {{ $section['link'] }} font-medium text-sm">
-                            Explore {{ number_format(count(config("{$section['config']}.calculators", []))) }} tools
-                            <svg class="w-4 h-4 ml-1 transform group-hover:translate-x-1 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
-                            </svg>
-                        </div>
-                    </div>
+                <a href="#sections" class="home-rise home-rise-3 mt-8 inline-flex items-center gap-2 text-sm font-semibold text-slate-200 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-500">
+                    Or browse by subject
+                    <svg class="home-nudge h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                 </a>
-            @endforeach
-
-            <x-ads type="feed" placement="home-category-grid" class="w-full md:w-80" />
-        </div>
-    </div>
-</section>
-
-    <!-- Features Section -->
-    <section id="features" class="py-20 bg-gray-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl font-bold text-gray-900 mb-4">Why Choose SolveKit?</h2>
-                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
-                    Professional-grade calculation tools designed for accuracy, speed, and reliability
-                </p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
-                <div class="text-center group">
-                    <div class="inline-flex items-center justify-center w-16 h-16 bg-blue-100 rounded-full mb-6 group-hover:bg-blue-200 transition-colors duration-200">
-                        <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path>
-                        </svg>
-                    </div>
-                    <h3 class="text-xl font-semibold text-gray-900 mb-4">Precision Accuracy</h3>
-                    <p class="text-gray-600 leading-relaxed">
-                        Industry-standard calculation methods ensure precise results for all tools. Trusted by professionals worldwide.
-                    </p>
-                </div>
+            @if($firstQuantity)
+                <div class="home-rise home-rise-2 min-w-0 lg:col-span-5">
+                    <section
+                        aria-labelledby="quick-convert-title"
+                        data-home-converter
+                        data-quantities="{{ $converter->toJson(JSON_UNESCAPED_UNICODE) }}"
+                        class="rounded-xl border border-slate-200 bg-white p-5 text-slate-900 shadow-2xl shadow-slate-950/40 sm:p-6"
+                    >
+                        <div class="flex items-center justify-between gap-3">
+                            <h2 id="quick-convert-title" class="text-sm font-semibold text-slate-900">Quick convert</h2>
+                            <span class="text-xs text-slate-500">Works as you type</span>
+                        </div>
 
-                <div class="text-center group">
-                    <div class="inline-flex items-center justify-center w-16 h-16 bg-green-100 rounded-full mb-6 group-hover:bg-green-200 transition-colors duration-200">
-                        <svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
-                        </svg>
-                    </div>
-                    <h3 class="text-xl font-semibold text-gray-900 mb-4">Lightning Fast</h3>
-                    <p class="text-gray-600 leading-relaxed">
-                        Instant calculations with real-time results as you type. No waiting, no delays - just immediate, accurate results.
-                    </p>
-                </div>
+                        <div class="-mx-1 mt-4 flex gap-1 overflow-x-auto px-1 pb-1" role="group" aria-label="Quantity">
+                            @foreach($converter as $quantity)
+                                <button type="button" data-conv-quantity="{{ $quantity['key'] }}" aria-pressed="{{ $loop->first ? 'true' : 'false' }}" class="shrink-0 rounded-lg border border-slate-200 px-3 py-1.5 text-[13px] font-medium text-slate-600 transition-colors duration-150 hover:border-slate-300 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 aria-pressed:border-primary-600 aria-pressed:bg-primary-600 aria-pressed:text-white">{{ $quantity['label'] }}</button>
+                            @endforeach
+                        </div>
 
-                <div class="text-center group">
-                    <div class="inline-flex items-center justify-center w-16 h-16 bg-purple-100 rounded-full mb-6 group-hover:bg-purple-200 transition-colors duration-200">
-                        <svg class="w-8 h-8 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
-                        </svg>
-                    </div>
-                    <h3 class="text-xl font-semibold text-gray-900 mb-4">All Devices</h3>
-                    <p class="text-gray-600 leading-relaxed">
-                        Responsive design works perfectly on all devices and screen sizes. Access your tools anywhere, anytime.
-                    </p>
+                        <div class="mt-4 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-end gap-2">
+                            <div class="col-span-3">
+                                <label for="conv-value" class="block text-[13px] font-medium text-slate-700">Value</label>
+                                <input id="conv-value" data-conv-value type="text" inputmode="decimal" autocomplete="off" value="{{ $firstQuantity['value'] }}" class="mt-1 h-11 w-full rounded-lg border border-slate-300 px-3 font-mono text-base text-slate-900 focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/30">
+                            </div>
+                            <div class="min-w-0">
+                                <label for="conv-from" class="block text-[13px] font-medium text-slate-700">From</label>
+                                <select id="conv-from" data-conv-from class="mt-1 h-11 w-full rounded-lg border border-slate-300 bg-white px-2 text-sm text-slate-900 focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/30">
+                                    @foreach($firstQuantity['units'] as $key => $unit)
+                                        <option value="{{ $key }}" @selected($key === $firstQuantity['from'])>{{ $unit['name'] }} ({{ $unit['symbol'] }})</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            <button type="button" data-conv-swap class="mb-0.5 inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-slate-500 transition-transform duration-200 hover:rotate-180 hover:border-primary-500 hover:text-primary-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600">
+                                <span class="sr-only">Swap units</span>
+                                <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path></svg>
+                            </button>
+                            <div class="min-w-0">
+                                <label for="conv-to" class="block text-[13px] font-medium text-slate-700">To</label>
+                                <select id="conv-to" data-conv-to class="mt-1 h-11 w-full rounded-lg border border-slate-300 bg-white px-2 text-sm text-slate-900 focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/30">
+                                    @foreach($firstQuantity['units'] as $key => $unit)
+                                        <option value="{{ $key }}" @selected($key === $firstQuantity['to'])>{{ $unit['name'] }} ({{ $unit['symbol'] }})</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                        </div>
+
+                        <div data-conv-output class="mt-4 rounded-lg bg-slate-900 px-4 py-4 text-white" aria-live="polite">
+                            <p class="text-xs font-medium text-slate-400">Result</p>
+                            <p class="mt-1 flex flex-wrap items-baseline gap-x-2 break-all font-mono text-3xl font-semibold tabular-nums">
+                                <span data-conv-result>&mdash;</span>
+                                <span data-conv-unit class="text-base font-medium text-slate-300"></span>
+                            </p>
+                            <p data-conv-equation class="mt-1 text-xs text-slate-400">Enter a number to convert.</p>
+                        </div>
+
+                        <a data-conv-link href="{{ $firstQuantity['url'] ?? '#' }}" @if(! $firstQuantity['url']) hidden @endif class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary-700 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600">
+                            <span data-conv-link-label>Open the full {{ strtolower($firstQuantity['label']) }} converter</span>
+                            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                        </a>
+                    </section>
                 </div>
+            @endif
+        </div>
+    </section>
+
+    {{-- Facts, all counted from the calculator configs --}}
+    <section aria-label="SolveKit in numbers" class="border-b border-slate-200 bg-white">
+        <dl class="mx-auto grid max-w-7xl grid-cols-2 gap-px bg-slate-200 lg:grid-cols-4">
+            <div class="flex flex-col-reverse bg-white px-4 py-6 sm:px-6 lg:px-8">
+                <dt class="mt-1 text-sm text-slate-600">Calculators</dt>
+                <dd class="font-mono text-3xl font-semibold tabular-nums text-slate-900" data-count-to="{{ $totalCalculators }}">{{ $total }}</dd>
+            </div>
+            <div class="flex flex-col-reverse bg-white px-4 py-6 sm:px-6 lg:px-8">
+                <dt class="mt-1 text-sm text-slate-600">Subjects</dt>
+                <dd class="font-mono text-3xl font-semibold tabular-nums text-slate-900" data-count-to="{{ $sections->count() }}">{{ $sections->count() }}</dd>
+            </div>
+            <div class="flex flex-col-reverse bg-white px-4 py-6 sm:px-6 lg:px-8">
+                <dt class="mt-1 text-sm text-slate-600">Categories</dt>
+                <dd class="font-mono text-3xl font-semibold tabular-nums text-slate-900" data-count-to="{{ $totalCategories }}">{{ number_format($totalCategories) }}</dd>
+            </div>
+            <div class="flex flex-col-reverse bg-white px-4 py-6 sm:px-6 lg:px-8">
+                <dt class="mt-1 text-sm text-slate-600">No account, no paywall</dt>
+                <dd class="text-3xl font-semibold text-slate-900">Free</dd>
+            </div>
+        </dl>
+    </section>
+
+    {{-- Sections --}}
+    <section id="sections" class="scroll-mt-20 bg-slate-50 py-16 lg:py-20">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="max-w-2xl" data-reveal>
+                <h2 class="text-3xl font-bold tracking-tight text-slate-900">Browse by subject</h2>
+                <p class="mt-3 text-base leading-7 text-slate-600">{{ $sections->count() }} subjects, each split into categories. Open a subject to see every calculator in it.</p>
+            </div>
+
+            <div class="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                @foreach($sections as $section)
+                    <article class="home-card group relative flex flex-col rounded-xl border border-slate-200 bg-white p-5" data-reveal style="--reveal-delay: {{ ($loop->index % 4) * 60 }}ms">
+                        <div class="flex items-start justify-between gap-3">
+                            <span class="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-slate-100 transition-colors duration-200 group-hover:bg-slate-900">
+                                <svg class="h-5 w-5 {{ $section['tint'] }} transition-colors duration-200 group-hover:text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="{{ $section['icon'] }}"></path>
+                                </svg>
+                            </span>
+                            <span class="rounded-md bg-slate-100 px-2 py-0.5 font-mono text-xs font-semibold tabular-nums text-slate-700">{{ number_format($section['count']) }}</span>
+                        </div>
+
+                        <h3 class="mt-4 text-base font-semibold text-slate-900">
+                            <a href="{{ $section['url'] }}" class="hover:text-primary-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600">{{ $section['title'] }}</a>
+                        </h3>
+                        <p class="mt-1 text-sm leading-6 text-slate-600">{{ $section['description'] }}</p>
+
+                        <ul class="mt-4 space-y-1.5 border-t border-slate-100 pt-4 text-[13px]">
+                            @foreach(array_slice($section['categories'], 0, 3) as $category)
+                                <li>
+                                    <a href="{{ $category['url'] }}" class="flex items-center justify-between gap-3 text-slate-600 hover:text-primary-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600">
+                                        <span class="truncate">{{ $category['title'] }}</span>
+                                        <span class="shrink-0 font-mono text-[11px] tabular-nums text-slate-400">{{ $category['count'] }}</span>
+                                    </a>
+                                </li>
+                            @endforeach
+                        </ul>
+
+                        <a href="{{ $section['url'] }}" class="mt-auto inline-flex items-center gap-1 pt-4 text-sm font-semibold text-primary-700 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600">
+                            See all {{ number_format($section['count']) }}<span class="sr-only"> {{ $section['title'] }} calculators</span>
+                            <svg class="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                        </a>
+                    </article>
+                @endforeach
+
+                <x-ads type="feed" placement="home-category-grid" class="self-center" />
             </div>
         </div>
     </section>
 
-    <!-- CTA Section -->
-    <section class="py-20 bg-gradient-to-br from-primary-600 to-primary-700">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h2 class="text-4xl font-bold text-white mb-6">Ready to Get Started?</h2>
-            <p class="text-xl text-primary-100 mb-8 max-w-2xl mx-auto">
-                Join thousands of professionals who trust SolveKit for their daily calculation needs.
+    {{-- Start here: editorial picks, not a popularity ranking (config/home.php) --}}
+    @if($featured->isNotEmpty())
+        <section id="start-here" class="scroll-mt-20 bg-white py-16 lg:py-20">
+            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <div class="max-w-2xl" data-reveal>
+                    <h2 class="text-3xl font-bold tracking-tight text-slate-900">Start here</h2>
+                    <p class="mt-3 text-base leading-7 text-slate-600">A few everyday calculators from each area. For anything else, use the search at the top of any page.</p>
+                </div>
+
+                <div class="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+                    @foreach($featured as $group)
+                        <section aria-labelledby="start-{{ $loop->index }}" class="rounded-xl border border-slate-200 bg-white" data-reveal style="--reveal-delay: {{ ($loop->index % 3) * 60 }}ms">
+                            <h3 id="start-{{ $loop->index }}" class="border-b border-slate-200 px-5 py-3 text-sm font-semibold text-slate-900">{{ $group['title'] }}</h3>
+                            <ul class="divide-y divide-slate-100">
+                                @foreach($group['tools'] as $tool)
+                                    <li>
+                                        <a href="{{ $tool['url'] }}" class="home-row group flex items-center justify-between gap-3 px-5 py-3 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary-600">
+                                            <span class="min-w-0">
+                                                <span class="block truncate text-sm font-medium text-slate-900 group-hover:text-primary-700">{{ $tool['title'] }}</span>
+                                                <span class="block truncate text-[13px] text-slate-500">{{ $tool['description'] !== '' ? $tool['description'] : $tool['section'] }}</span>
+                                            </span>
+                                            <svg class="h-4 w-4 shrink-0 text-slate-300 transition-all duration-200 group-hover:translate-x-1 group-hover:text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                                        </a>
+                                    </li>
+                                @endforeach
+                            </ul>
+                        </section>
+                    @endforeach
+                </div>
+            </div>
+        </section>
+    @endif
+
+    {{-- How it works --}}
+    <section class="border-y border-slate-200 bg-slate-50 py-16 lg:py-20">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="max-w-2xl" data-reveal>
+                <h2 class="text-3xl font-bold tracking-tight text-slate-900">How it works</h2>
+                <p class="mt-3 text-base leading-7 text-slate-600">Every calculator uses the same layout, so once you have used one you know them all.</p>
+            </div>
+
+            <ol class="mt-10 grid grid-cols-1 gap-4 md:grid-cols-3">
+                <li class="rounded-xl border border-slate-200 bg-white p-5" data-reveal>
+                    <svg class="home-illustration h-36 w-full" viewBox="0 0 320 144" fill="none" role="img" aria-label="A search box with a list of matching calculators">
+                        <rect x="24" y="16" width="272" height="36" rx="8" class="fill-white stroke-slate-300" stroke-width="1.5" />
+                        <circle cx="44" cy="33" r="6" class="stroke-slate-400" stroke-width="1.5" /><path d="M48.5 37.5l4.5 4.5" class="stroke-slate-400" stroke-width="1.5" stroke-linecap="round" />
+                        <rect x="62" y="28" width="76" height="10" rx="3" class="fill-slate-800" />
+                        <rect class="home-caret fill-primary-600" x="142" y="24" width="2" height="18" />
+                        <rect x="24" y="62" width="272" height="66" rx="8" class="fill-white stroke-slate-200" stroke-width="1.5" />
+                        <rect x="32" y="68" width="256" height="18" rx="5" class="fill-primary-50" />
+                        <rect x="40" y="74" width="96" height="6" rx="3" class="fill-primary-600" /><rect x="248" y="73" width="32" height="8" rx="3" class="fill-primary-100" />
+                        <rect x="40" y="95" width="120" height="6" rx="3" class="fill-slate-300" /><rect x="248" y="94" width="32" height="8" rx="3" class="fill-slate-100" />
+                        <rect x="40" y="113" width="84" height="6" rx="3" class="fill-slate-300" /><rect x="248" y="112" width="32" height="8" rx="3" class="fill-slate-100" />
+                    </svg>
+                    <p class="mt-4 font-mono text-xs font-semibold text-primary-700">Step 1</p>
+                    <h3 class="mt-1 text-base font-semibold text-slate-900">Find the calculator</h3>
+                    <p class="mt-1 text-sm leading-6 text-slate-600">Search by name or topic, or browse a subject. Press <kbd class="rounded border border-slate-200 bg-slate-50 px-1 font-sans text-xs">/</kbd> on any page to jump to the search box.</p>
+                </li>
+
+                <li class="rounded-xl border border-slate-200 bg-white p-5" data-reveal style="--reveal-delay: 80ms">
+                    <svg class="home-illustration h-36 w-full" viewBox="0 0 320 144" fill="none" role="img" aria-label="A form with number fields and a unit menu">
+                        <rect x="24" y="12" width="272" height="120" rx="8" class="fill-white stroke-slate-200" stroke-width="1.5" />
+                        <rect x="40" y="26" width="56" height="6" rx="3" class="fill-slate-400" />
+                        <rect x="40" y="38" width="150" height="28" rx="6" class="fill-white stroke-slate-300" stroke-width="1.5" /><rect x="50" y="48" width="44" height="8" rx="3" class="fill-slate-800" />
+                        <rect x="198" y="38" width="82" height="28" rx="6" class="fill-slate-50 stroke-slate-300" stroke-width="1.5" /><rect x="208" y="48" width="34" height="8" rx="3" class="fill-slate-500" /><path d="M262 49l5 5 5-5" class="stroke-slate-500" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                        <rect x="40" y="78" width="72" height="6" rx="3" class="fill-slate-400" />
+                        <rect class="home-field stroke-primary-600" x="40" y="90" width="240" height="28" rx="6" fill="white" stroke-width="2" /><rect x="50" y="100" width="58" height="8" rx="3" class="fill-slate-800" />
+                        <rect class="home-caret fill-primary-600" x="112" y="96" width="2" height="16" />
+                    </svg>
+                    <p class="mt-4 font-mono text-xs font-semibold text-primary-700">Step 2</p>
+                    <h3 class="mt-1 text-base font-semibold text-slate-900">Enter your numbers</h3>
+                    <p class="mt-1 text-sm leading-6 text-slate-600">Type values in the units you work in. The answer updates as you type, and example values show what a filled-in form looks like.</p>
+                </li>
+
+                <li class="rounded-xl border border-slate-200 bg-white p-5" data-reveal style="--reveal-delay: 160ms">
+                    <svg class="home-illustration h-36 w-full" viewBox="0 0 320 144" fill="none" role="img" aria-label="A result with a chart and the steps used to reach it">
+                        <rect x="24" y="12" width="124" height="120" rx="8" class="fill-slate-900" />
+                        <rect x="38" y="28" width="40" height="6" rx="3" class="fill-slate-500" />
+                        <rect x="38" y="44" width="88" height="16" rx="4" class="fill-white" />
+                        <path class="home-draw stroke-primary-500" pathLength="1" d="M38 112c14 0 16-26 30-26s14 14 26 14 16-22 40-28" stroke-width="2.5" stroke-linecap="round" />
+                        <rect x="160" y="12" width="136" height="120" rx="8" class="fill-white stroke-slate-200" stroke-width="1.5" />
+                        <rect x="174" y="28" width="60" height="6" rx="3" class="fill-slate-800" />
+                        <rect x="174" y="48" width="108" height="6" rx="3" class="fill-slate-300" />
+                        <rect x="174" y="64" width="92" height="6" rx="3" class="fill-slate-300" />
+                        <rect x="174" y="80" width="100" height="6" rx="3" class="fill-slate-300" />
+                        <rect x="174" y="100" width="108" height="18" rx="5" class="fill-primary-50" /><rect x="182" y="106" width="64" height="6" rx="3" class="fill-primary-600" />
+                    </svg>
+                    <p class="mt-4 font-mono text-xs font-semibold text-primary-700">Step 3</p>
+                    <h3 class="mt-1 text-base font-semibold text-slate-900">Read the answer and the method</h3>
+                    <p class="mt-1 text-sm leading-6 text-slate-600">Each calculator has a How it works tab under the result. Many also show the formula, the working for your numbers and answers to common questions.</p>
+                </li>
+            </ol>
+        </div>
+    </section>
+
+    {{-- What you get --}}
+    <section class="bg-white py-16 lg:py-20">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="max-w-2xl" data-reveal>
+                <h2 class="text-3xl font-bold tracking-tight text-slate-900">Built to be checked, not just trusted</h2>
+                <p class="mt-3 text-base leading-7 text-slate-600">A number is only useful if you can see where it came from.</p>
+            </div>
+
+            @php
+                $features = [
+                    ['title' => 'The method is on the page', 'text' => 'Every calculator explains how it works, so you can follow the calculation instead of taking the result on faith.', 'icon' => 'M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z'],
+                    ['title' => 'Reference data with a source', 'text' => 'Tax tables, growth charts, material properties and similar data are taken from named, published sources and cited where they are used.', 'icon' => 'M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253'],
+                    ['title' => 'Exact answers in maths', 'text' => 'Math calculators keep fractions, roots and π exact wherever the maths allows, with the decimal shown beside them.', 'icon' => 'M7 20l4-16m2 16l4-16M6 9h14M4 15h14'],
+                    ['title' => 'Your currency', 'text' => "Money calculators that are not tied to one country's rules let you choose from {$currencyCount} currencies, including lakh and crore grouping for rupees.", 'icon' => 'M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z'],
+                    ['title' => 'Calculated on your device', 'text' => 'Calculations run in your browser. The numbers you type into a calculator are not sent to our servers.', 'icon' => 'M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z'],
+                    ['title' => 'Works on any screen', 'text' => 'On a phone the inputs, the answer and the explanation stack in that order, so the result is always directly under what you typed.', 'icon' => 'M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z'],
+                ];
+            @endphp
+
+            <ul class="mt-10 grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+                @foreach($features as $feature)
+                    <li class="flex gap-4" data-reveal style="--reveal-delay: {{ ($loop->index % 3) * 60 }}ms">
+                        <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary-50 text-primary-700">
+                            <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="{{ $feature['icon'] }}"></path></svg>
+                        </span>
+                        <div>
+                            <h3 class="text-base font-semibold text-slate-900">{{ $feature['title'] }}</h3>
+                            <p class="mt-1 text-sm leading-6 text-slate-600">{{ $feature['text'] }}</p>
+                        </div>
+                    </li>
+                @endforeach
+            </ul>
+
+            <p class="mt-10 max-w-3xl border-l-2 border-slate-300 pl-4 text-sm leading-6 text-slate-600" data-reveal>
+                Health calculators are for information and education, not a diagnosis or medical advice. Finance calculators give estimates for planning, not financial, tax or legal advice.
             </p>
-            <a href="#categories" 
-               class="inline-flex items-center bg-white text-primary-600 px-8 py-4 rounded-lg shadow-lg hover:bg-gray-50 transition-all duration-200 font-semibold text-lg transform hover:scale-105">
-                Choose Your Category
-                <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
-                </svg>
-            </a>
+        </div>
+    </section>
+
+    {{-- Feedback --}}
+    <section class="bg-slate-950 py-16 text-white">
+        <div class="mx-auto flex max-w-7xl flex-col gap-8 px-4 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8" data-reveal>
+            <div class="max-w-xl">
+                <h2 class="text-2xl font-bold tracking-tight sm:text-3xl">Missing a calculator, or found a wrong answer?</h2>
+                <p class="mt-3 text-base leading-7 text-slate-300">Tell us. Every request and bug report is reviewed by the SolveKit team.</p>
+            </div>
+            <div class="flex flex-col gap-3 sm:flex-row">
+                <a href="{{ route('feature-request.create') }}" class="inline-flex items-center justify-center rounded-lg bg-primary-600 px-5 py-3 text-sm font-semibold text-white transition-colors duration-200 hover:bg-primary-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">Request a calculator</a>
+                <a href="{{ route('report-bug.create') }}" class="inline-flex items-center justify-center rounded-lg border border-slate-600 px-5 py-3 text-sm font-semibold text-white transition-colors duration-200 hover:border-slate-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">Report a bug</a>
+                <a href="{{ route('contact.create') }}" class="inline-flex items-center justify-center rounded-lg px-5 py-3 text-sm font-semibold text-slate-200 transition-colors duration-200 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">Contact us</a>
+            </div>
         </div>
     </section>
 

@@ -1,7 +1,15 @@
 import './bootstrap';
 import { initAdUnits } from './ads';
+import { initHomeConverter } from './site/converter';
+import { initToolFilter } from './site/filter';
+import { initMotion } from './site/motion';
+import { initToolSearch } from './site/search';
 
 initAdUnits();
+initToolSearch();
+initToolFilter();
+initHomeConverter();
+initMotion();
 
 document.querySelectorAll('[data-tab-group]').forEach((group) => {
 	const tabs = group.querySelectorAll('[data-tab-target]');

@@ -11,10 +11,12 @@ use App\Http\Controllers\FeatureRequestController;
 use App\Http\Controllers\FinanceController;
 use App\Http\Controllers\FoodController;
 use App\Http\Controllers\HealthController;
+use App\Http\Controllers\HomeController;
 use App\Http\Controllers\MathController;
 use App\Http\Controllers\OtherController;
 use App\Http\Controllers\PhysicsController;
 use App\Http\Controllers\ReportBugController;
+use App\Http\Controllers\SearchIndexController;
 use App\Http\Controllers\SportsController;
 use App\Http\Controllers\StatisticsController;
 use App\Http\Controllers\SuperAdmin\AuditLogController;
@@ -78,9 +80,8 @@ $registerCalculatorSection('statistics', StatisticsController::class);
 $registerCalculatorSection('technology', TechnologyController::class);
 $registerCalculatorSection('other', OtherController::class);
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/', HomeController::class)->name('home');
+Route::get('/search-index.json', SearchIndexController::class)->name('search.index');
 
 Route::get('/report-a-bug', [ReportBugController::class, 'create'])->name('report-bug.create');
 Route::post('/report-a-bug', [ReportBugController::class, 'store'])->middleware('throttle:5,1')->name('report-bug.store');

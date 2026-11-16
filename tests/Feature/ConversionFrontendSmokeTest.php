@@ -17,7 +17,7 @@ class ConversionFrontendSmokeTest extends TestCase
         $response = $this->get(route('conversion.index'));
 
         $response->assertOk();
-        $response->assertSeeText('Precision Conversion Tools');
+        $response->assertSeeText('Conversion Tools');
 
         foreach (config('conversion.categories', []) as $category) {
             if (is_array($category) && ! empty($category['title']) && is_string($category['title'])) {

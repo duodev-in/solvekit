@@ -5,7 +5,7 @@
     "scripts": {
         "build": "vite build",
         "dev": "vite",
-        "test:js": "node --test 'resources/js/calc/tests/**/*.test.js'"
+        "test:js": "node --test 'resources/js/calc/tests/**/*.test.js' 'resources/js/site/tests/**/*.test.js'"
     },
     "devDependencies": {
         "@tailwindcss/vite": "^4.0.0",
