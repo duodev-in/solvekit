@@ -2,6 +2,8 @@
 $sections = \App\Services\CalculatorCatalog::SECTIONS;
 $calculatorCount = collect($sections)->sum(fn ($section) => count(config("{$section['config']}.calculators", [])));
 $isHomeActive = request()->is('/');
+$showBlog = app(\App\Services\Blog\Blog::class)->hasPosts();
+$isBlogActive = request()->routeIs('blog.*');
 // Short navigation labels; sections without one use their catalogue title.
 $navLabels = ['conversion' => 'Conversion Tools', 'food' => 'Food'];
 $navSections = collect($sections)->map(fn ($section, $key) => [
@@ -121,6 +123,15 @@ foreach ($sections as $section) {
                         </div>
                     </div>
                 </div>
+                @if($showBlog)
+                    <a
+                        href="{{ route('blog.index') }}"
+                        class="inline-flex items-center rounded-lg px-2 py-1.5 xl:px-2.5 text-[13px] font-medium transition-colors duration-200 {{ $isBlogActive ? 'bg-blue-50 text-blue-700' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900' }}"
+                        @if($isBlogActive) aria-current="page" @endif
+                    >
+                        Blog
+                    </a>
+                @endif
             </nav>
 
             <div class="hidden min-w-0 flex-1 items-center justify-end gap-2 lg:flex">
@@ -181,6 +192,16 @@ foreach ($sections as $section) {
                         <span class="text-[11px] font-semibold text-slate-400">{{ $navSection['count'] }}</span>
                     </a>
                 @endforeach
+
+                @if($showBlog)
+                    <a
+                        href="{{ route('blog.index') }}"
+                        class="block rounded-lg px-3 py-1.5 text-[13px] font-medium transition-colors duration-200 {{ $isBlogActive ? 'bg-blue-50 text-blue-700' : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900' }}"
+                        @if($isBlogActive) aria-current="page" @endif
+                    >
+                        Blog
+                    </a>
+                @endif
 
                 <div class="rounded-xl border border-slate-200 bg-slate-50/70">
                     <button

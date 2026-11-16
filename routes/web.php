@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\BiologyController;
+use App\Http\Controllers\BlogController;
 use App\Http\Controllers\ChemistryController;
 use App\Http\Controllers\ConstructionController;
 use App\Http\Controllers\ContactMessageController;
@@ -81,6 +82,11 @@ $registerCalculatorSection('other', OtherController::class);
 
 Route::get('/', HomeController::class)->name('home');
 Route::get('/search-index.json', SearchIndexController::class)->name('search.index');
+
+Route::get('/blog', [BlogController::class, 'index'])->name('blog.index');
+Route::get('/blog/sitemap.xml', [BlogController::class, 'sitemap'])->name('blog.sitemap');
+Route::get('/blog/feed', [BlogController::class, 'feed'])->name('blog.feed');
+Route::get('/blog/{slug}', [BlogController::class, 'show'])->where('slug', '[A-Za-z0-9_-]{1,255}')->name('blog.show');
 
 Route::get('/reports/{token}', [ReportStatusController::class, 'show'])->name('reports.show');
 Route::post('/reports/{token}/comments', [ReportStatusController::class, 'comment'])->middleware('throttle:5,1')->name('reports.comments.store');

@@ -2,6 +2,7 @@
     $catalog = app(\App\Services\CalculatorCatalog::class);
     $footerSections = $catalog->sections()->values();
     $legalLinks = collect(config('home.legal', []))->filter(fn ($url) => is_string($url) && $url !== '');
+    $footerShowsBlog = app(\App\Services\Blog\Blog::class)->hasPosts();
 @endphp
 
 <footer class="border-t border-slate-200 bg-white">
@@ -29,8 +30,11 @@
             </nav>
 
             <nav aria-label="Support" class="lg:col-span-3">
-                <h2 class="text-sm font-semibold text-slate-900">Support</h2>
+                <h2 class="text-sm font-semibold text-slate-900">SolveKit</h2>
                 <ul class="mt-4 space-y-2 text-sm text-slate-600">
+                    @if($footerShowsBlog)
+                        <li><a href="{{ route('blog.index') }}" class="transition-colors duration-200 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600">Blog</a></li>
+                    @endif
                     <li><a href="{{ route('contact.create') }}" class="transition-colors duration-200 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600">Contact us</a></li>
                     <li><a href="{{ route('feature-request.create') }}" class="transition-colors duration-200 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600">Request a calculator</a></li>
                     <li><a href="{{ route('report-bug.create') }}" class="transition-colors duration-200 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600">Report a bug</a></li>

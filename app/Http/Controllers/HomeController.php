@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\Blog\Blog;
 use App\Services\CalculatorCatalog;
 use Illuminate\Support\Facades\Route;
 use Illuminate\View\View;
@@ -12,7 +13,7 @@ class HomeController extends Controller
      * The landing page. Counts, sections and featured tools all come from the calculator configs,
      * so the page stays correct as calculators are added.
      */
-    public function __invoke(CalculatorCatalog $catalog): View
+    public function __invoke(CalculatorCatalog $catalog, Blog $blog): View
     {
         $presentation = config('home.sections', []);
 
@@ -46,6 +47,7 @@ class HomeController extends Controller
             'totalCalculators' => $catalog->total(),
             'totalCategories' => (int) $sections->sum(fn (array $section) => count($section['categories'])),
             'currencyCount' => count(config('currencies', [])),
+            'latestPosts' => $blog->latest(3),
         ]);
     }
 }

@@ -357,6 +357,26 @@
         </div>
     </section>
 
+    {{-- Latest posts from the blog (DD Management); hidden while there are none --}}
+    @if($latestPosts !== [])
+        <section aria-labelledby="latest-posts" class="border-t border-slate-200 bg-slate-50 py-16 lg:py-20">
+            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-wrap items-end justify-between gap-4" data-reveal>
+                    <div class="max-w-2xl">
+                        <h2 id="latest-posts" class="text-3xl font-bold tracking-tight text-slate-900">From the blog</h2>
+                        <p class="mt-3 text-base leading-7 text-slate-600">How calculations work, with worked examples.</p>
+                    </div>
+                    <a href="{{ route('blog.index') }}" class="text-sm font-semibold text-primary-700 hover:underline">All posts</a>
+                </div>
+                <div class="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                    @foreach($latestPosts as $post)
+                        <x-blog.card :post="$post" data-reveal style="--reveal-delay: {{ $loop->index * 60 }}ms" />
+                    @endforeach
+                </div>
+            </div>
+        </section>
+    @endif
+
     {{-- Feedback --}}
     <section class="bg-slate-950 py-16 text-white">
         <div class="mx-auto flex max-w-7xl flex-col gap-8 px-4 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8" data-reveal>
