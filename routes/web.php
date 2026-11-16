@@ -19,12 +19,14 @@ use App\Http\Controllers\PhysicsController;
 use App\Http\Controllers\ReportBugController;
 use App\Http\Controllers\ReportStatusController;
 use App\Http\Controllers\SearchIndexController;
+use App\Http\Controllers\SiteRatingController;
 use App\Http\Controllers\SportsController;
 use App\Http\Controllers\StatisticsController;
 use App\Http\Controllers\SuperAdmin\AuditLogController;
 use App\Http\Controllers\SuperAdmin\AuthController;
 use App\Http\Controllers\SuperAdmin\DashboardController;
 use App\Http\Controllers\SuperAdmin\RoleController;
+use App\Http\Controllers\SuperAdmin\SiteRatingController as AdminSiteRatingController;
 use App\Http\Controllers\SuperAdmin\UserController;
 use App\Http\Controllers\TechnologyController;
 use Illuminate\Support\Facades\Route;
@@ -91,6 +93,9 @@ Route::get('/blog/{slug}', [BlogController::class, 'show'])->where('slug', '[A-Z
 Route::get('/reports/{token}', [ReportStatusController::class, 'show'])->name('reports.show');
 Route::post('/reports/{token}/comments', [ReportStatusController::class, 'comment'])->middleware('throttle:5,1')->name('reports.comments.store');
 
+Route::post('/ratings', [SiteRatingController::class, 'store'])->middleware('throttle:6,1')->name('ratings.store');
+Route::post('/ratings/{rating}/comment', [SiteRatingController::class, 'comment'])->whereNumber('rating')->middleware('throttle:6,1')->name('ratings.comment');
+
 Route::get('/report-a-bug', [ReportBugController::class, 'create'])->name('report-bug.create');
 Route::post('/report-a-bug', [ReportBugController::class, 'store'])->middleware('throttle:5,1')->name('report-bug.store');
 Route::get('/request-a-feature', [FeatureRequestController::class, 'create'])->name('feature-request.create');
@@ -132,6 +137,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::delete('/profile', [App\Http\Controllers\SuperAdmin\ProfileController::class, 'destroy'])->name('profile.destroy');
         Route::post('/roles', [RoleController::class, 'store'])->name('roles.store');
         Route::put('/roles/{role}', [RoleController::class, 'update'])->name('roles.update');
+        Route::get('/ratings', [AdminSiteRatingController::class, 'index'])->name('site-ratings.index');
     });
 });
 

@@ -7,6 +7,7 @@ use App\Models\AuditLog;
 use App\Models\BugReport;
 use App\Models\ContactMessage;
 use App\Models\FeatureRequest;
+use App\Models\SiteRating;
 use App\Models\User;
 use App\Services\DdManagement\DdManagementClient;
 use Illuminate\View\View;
@@ -28,6 +29,8 @@ class DashboardController extends Controller
         return view('superadmin.dashboard', [
             'userCount' => User::count(),
             'activeUserCount' => User::where('status', 'active')->count(),
+            'ratingCount' => SiteRating::count(),
+            'ratingAverage' => SiteRating::count() > 0 ? round((float) SiteRating::avg('rating'), 2) : null,
             'outbox' => $outbox,
             'ddManagementConfigured' => $client->isConfigured(),
             'recentAuditLogs' => AuditLog::with('user')->latest()->take(6)->get(),

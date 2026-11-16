@@ -3,6 +3,7 @@ import { initAdUnits } from './ads';
 import { initHomeConverter } from './site/converter';
 import { initCopyButtons, initToolFilter } from './site/filter';
 import { initMotion } from './site/motion';
+import { initSiteRating } from './site/rating';
 import { initToolSearch } from './site/search';
 
 initAdUnits();
@@ -11,6 +12,7 @@ initToolFilter();
 initCopyButtons();
 initHomeConverter();
 initMotion();
+initSiteRating();
 
 document.querySelectorAll('[data-tab-group]').forEach((group) => {
 	const tabs = group.querySelectorAll('[data-tab-target]');

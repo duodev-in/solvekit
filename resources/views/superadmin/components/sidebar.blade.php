@@ -17,6 +17,9 @@
         @can('view audit logs')
             <flux:sidebar.item icon="clipboard-document-list" href="{{ route('admin.audit-logs.index') }}" :current="request()->routeIs('admin.audit-logs.*')">Audit logs</flux:sidebar.item>
         @endcan
+        @can('view site ratings')
+            <flux:sidebar.item icon="star" href="{{ route('admin.site-ratings.index') }}" :current="request()->routeIs('admin.site-ratings.*')">Ratings</flux:sidebar.item>
+        @endcan
     </flux:sidebar.nav>
 
     <flux:sidebar.spacer />

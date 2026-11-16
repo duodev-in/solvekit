@@ -353,3 +353,22 @@
     .blog-content .align-justify { text-align: justify; }
     .blog-content figure.align-center, .blog-content img.align-center { margin-inline: auto; }
 }
+
+/* Star rating prompt (resources/js/site/rating.js). */
+@layer components {
+    .rating-star svg { color: var(--color-slate-300); transition: transform 150ms ease, color 150ms ease; }
+    .rating-stars:hover .rating-star svg,
+    .rating-stars:focus-within .rating-star svg { color: var(--color-amber-400); }
+    .rating-stars .rating-star:hover ~ .rating-star svg,
+    .rating-stars .rating-star:focus-visible ~ .rating-star svg { color: var(--color-slate-300); }
+    .rating-star:hover svg, .rating-star:focus-visible svg { transform: scale(1.15); }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .rating-card:not([hidden]) { animation: rating-in 320ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+    }
+
+    @keyframes rating-in {
+        from { opacity: 0; transform: translateY(16px); }
+        to { opacity: 1; transform: none; }
+    }
+}

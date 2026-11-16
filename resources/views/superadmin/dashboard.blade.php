@@ -7,6 +7,8 @@
         $kpis = [
             ['label' => 'Managed users', 'value' => $userCount, 'accent' => '#0984e2', 'href' => route('admin.users.index')],
             ['label' => 'Active users', 'value' => $activeUserCount, 'accent' => '#10b981', 'href' => route('admin.users.index')],
+            ['label' => 'Ratings', 'value' => $ratingCount, 'accent' => '#f59e0b', 'href' => route('admin.site-ratings.index')],
+            ['label' => 'Average rating', 'value' => $ratingAverage !== null ? number_format($ratingAverage, 2).' / 5' : 'None yet', 'accent' => '#8b5cf6', 'href' => route('admin.site-ratings.index')],
         ];
     @endphp
 

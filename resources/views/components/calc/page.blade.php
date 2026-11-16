@@ -183,4 +183,6 @@
     <x-ads type="multiplex" placement="tool-bottom" class="mx-auto max-w-7xl px-4 pb-6 lg:px-8" />
 
     <x-footer />
+
+    <x-site-rating />
 </x-app-layout>

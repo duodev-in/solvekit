@@ -26,12 +26,19 @@ return [
                 'view audit logs' => ['description' => 'View the audit history.', 'scope' => 'sensitive'],
             ],
         ],
+        'site ratings' => [
+            'description' => 'Read the star ratings visitors give SolveKit.',
+            'permissions' => [
+                'view site ratings' => ['description' => 'View star ratings and comments.', 'scope' => 'read'],
+            ],
+        ],
     ],
 
     'roles' => [
         'superadmin' => '*',
         'developer' => [
             'view dashboard',
+            'view site ratings',
         ],
     ],
 ];
