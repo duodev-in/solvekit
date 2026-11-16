@@ -1,6 +1,7 @@
 User-agent: *
 Disallow: /admin
 Disallow: /admin/
+Disallow: /reports/
 Disallow: /search-index.json
 
 Sitemap: https://solvekit.duodev.in/sitemap.xml

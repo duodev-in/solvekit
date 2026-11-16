@@ -16,14 +16,13 @@ use App\Http\Controllers\MathController;
 use App\Http\Controllers\OtherController;
 use App\Http\Controllers\PhysicsController;
 use App\Http\Controllers\ReportBugController;
+use App\Http\Controllers\ReportStatusController;
 use App\Http\Controllers\SearchIndexController;
 use App\Http\Controllers\SportsController;
 use App\Http\Controllers\StatisticsController;
 use App\Http\Controllers\SuperAdmin\AuditLogController;
 use App\Http\Controllers\SuperAdmin\AuthController;
 use App\Http\Controllers\SuperAdmin\DashboardController;
-use App\Http\Controllers\SuperAdmin\FeatureRequestController as AdminFeatureRequestController;
-use App\Http\Controllers\SuperAdmin\ReportBugController as AdminReportBugController;
 use App\Http\Controllers\SuperAdmin\RoleController;
 use App\Http\Controllers\SuperAdmin\UserController;
 use App\Http\Controllers\TechnologyController;
@@ -83,6 +82,9 @@ $registerCalculatorSection('other', OtherController::class);
 Route::get('/', HomeController::class)->name('home');
 Route::get('/search-index.json', SearchIndexController::class)->name('search.index');
 
+Route::get('/reports/{token}', [ReportStatusController::class, 'show'])->name('reports.show');
+Route::post('/reports/{token}/comments', [ReportStatusController::class, 'comment'])->middleware('throttle:5,1')->name('reports.comments.store');
+
 Route::get('/report-a-bug', [ReportBugController::class, 'create'])->name('report-bug.create');
 Route::post('/report-a-bug', [ReportBugController::class, 'store'])->middleware('throttle:5,1')->name('report-bug.store');
 Route::get('/request-a-feature', [FeatureRequestController::class, 'create'])->name('feature-request.create');
@@ -124,12 +126,6 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::delete('/profile', [App\Http\Controllers\SuperAdmin\ProfileController::class, 'destroy'])->name('profile.destroy');
         Route::post('/roles', [RoleController::class, 'store'])->name('roles.store');
         Route::put('/roles/{role}', [RoleController::class, 'update'])->name('roles.update');
-        Route::get('/feature-requests', [AdminFeatureRequestController::class, 'index'])->name('feature-requests.index');
-        Route::put('/feature-requests/{featureRequest}', [AdminFeatureRequestController::class, 'update'])->name('feature-requests.update');
-        Route::get('/contact-messages', [App\Http\Controllers\SuperAdmin\ContactMessageController::class, 'index'])->name('contact-messages.index');
-        Route::put('/contact-messages/{contactMessage}', [App\Http\Controllers\SuperAdmin\ContactMessageController::class, 'update'])->name('contact-messages.update');
-        Route::get('/bug-reports', [AdminReportBugController::class, 'index'])->name('bug-reports.index');
-        Route::put('/bug-reports/{reportBug}', [AdminReportBugController::class, 'update'])->name('bug-reports.update');
     });
 });
 

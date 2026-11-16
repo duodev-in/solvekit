@@ -3,25 +3,36 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreBugReportRequest;
-use App\Services\SuperAdmin\ReportBugService;
+use App\Models\BugReport;
+use App\Services\Submissions\SubmissionOutbox;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class ReportBugController extends Controller
 {
-    public function __construct(private ReportBugService $reportBugService) {}
+    public function __construct(private SubmissionOutbox $outbox) {}
 
-    public function create(): View
+    /**
+     * A calculator's "Report a problem" link passes its own path as ?page=, to fill in the page address.
+     */
+    public function create(Request $request): View
     {
-        return view('report-bug.create');
+        $page = (string) $request->query('page', '');
+
+        return view('report-bug.create', [
+            'pageUrl' => preg_match('#^/[A-Za-z0-9/_\-.]{0,250}$#', $page) === 1 ? url($page) : null,
+        ]);
     }
 
     public function store(StoreBugReportRequest $request): RedirectResponse
     {
-        $data = $request->validated();
-        $data['user_id'] = $request->user()?->id;
-        $this->reportBugService->create($data);
+        $report = new BugReport($request->safe()->except('website') + $this->outbox->visitorContext($request) + ['user_id' => $request->user()?->id]);
+        $token = $report->issueStatusToken();
+        $report->save();
 
-        return back()->with('toast', ['type' => 'success', 'message' => 'Thank you. Your bug report was sent to the development team.']);
+        $this->outbox->queue($report);
+
+        return redirect()->route('reports.show', $token)->with('reportCreated', true);
     }
 }

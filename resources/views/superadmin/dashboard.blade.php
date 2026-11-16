@@ -7,56 +7,7 @@
         $kpis = [
             ['label' => 'Managed users', 'value' => $userCount, 'accent' => '#0984e2', 'href' => route('admin.users.index')],
             ['label' => 'Active users', 'value' => $activeUserCount, 'accent' => '#10b981', 'href' => route('admin.users.index')],
-            ['label' => 'Open bug reports', 'value' => $openBugCount, 'accent' => '#f59e0b', 'href' => route('admin.bug-reports.index')],
-            ['label' => 'Feature requests', 'value' => $featureRequestCount, 'accent' => '#8b5cf6', 'href' => route('admin.feature-requests.index')],
         ];
-
-        $bugStatusCounts = [
-            'open' => \App\Models\BugReport::where('status', 'open')->count(),
-            'in_progress' => \App\Models\BugReport::where('status', 'in_progress')->count(),
-            'resolved' => \App\Models\BugReport::where('status', 'resolved')->count(),
-            'closed' => \App\Models\BugReport::where('status', 'closed')->count(),
-        ];
-
-        $featureStatusCounts = [
-            'submitted' => \App\Models\FeatureRequest::where('status', 'submitted')->count(),
-            'reviewing' => \App\Models\FeatureRequest::where('status', 'reviewing')->count(),
-            'planned' => \App\Models\FeatureRequest::where('status', 'planned')->count(),
-            'in_progress' => \App\Models\FeatureRequest::where('status', 'in_progress')->count(),
-            'completed' => \App\Models\FeatureRequest::where('status', 'completed')->count(),
-        ];
-
-        $chartSegments = function ($counts, $colors) {
-            $total = array_sum($counts);
-
-            if ($total === 0) {
-                return [
-                    ['label' => 'No data', 'value' => 100, 'color' => '#e5e7eb'],
-                ];
-            }
-
-            $segments = [];
-            $offset = 0;
-            $entries = array_values($counts);
-            $labels = array_keys($counts);
-
-            foreach ($entries as $index => $value) {
-                $percentage = ($value / $total) * 100;
-                $segments[] = [
-                    'label' => $labels[$index],
-                    'value' => $value,
-                    'percentage' => $percentage,
-                    'color' => $colors[$index],
-                    'offset' => $offset,
-                ];
-                $offset += $percentage;
-            }
-
-            return $segments;
-        };
-
-        $bugSegments = $chartSegments($bugStatusCounts, ['#3b82f6', '#f59e0b', '#10b981', '#94a3b8']);
-        $featureSegments = $chartSegments($featureStatusCounts, ['#a78bfa', '#f472b6', '#34d399', '#22d3ee', '#fbbf24']);
     @endphp
 
     <div class="flex flex-wrap items-end justify-between gap-4">
@@ -107,41 +58,36 @@
 
         <div class="space-y-6">
             <div class="border border-zinc-200 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
-                <h2 class="text-lg font-semibold">Bug report distribution</h2>
-                <div class="mt-4 flex items-center gap-5">
-                    <div class="relative h-28 w-28 shrink-0 rounded-full" style="background: conic-gradient(#3b82f6 0 {{ $bugSegments[0]['percentage'] ?? 0 }}%, #f59e0b {{ $bugSegments[0]['percentage'] ?? 0 }}% {{ ($bugSegments[0]['percentage'] ?? 0) + ($bugSegments[1]['percentage'] ?? 0) }}%, #10b981 {{ ($bugSegments[0]['percentage'] ?? 0) + ($bugSegments[1]['percentage'] ?? 0) }}% {{ ($bugSegments[0]['percentage'] ?? 0) + ($bugSegments[1]['percentage'] ?? 0) + ($bugSegments[2]['percentage'] ?? 0) }}%, #94a3b8 {{ ($bugSegments[0]['percentage'] ?? 0) + ($bugSegments[1]['percentage'] ?? 0) + ($bugSegments[2]['percentage'] ?? 0) }}% 100%);">
-                        <div class="absolute inset-3 rounded-full bg-white dark:bg-zinc-900"></div>
-                        <div class="absolute inset-0 flex items-center justify-center text-lg font-semibold">{{ array_sum($bugStatusCounts) }}</div>
-                    </div>
-                    <div class="space-y-2 text-sm">
-                        @foreach($bugSegments as $segment)
-                            <div class="flex items-center gap-2">
-                                <span class="h-2.5 w-2.5 rounded-full" style="background: {{ $segment['color'] }};"></span>
-                                <span class="capitalize text-zinc-600 dark:text-zinc-300">{{ str_replace('_', ' ', $segment['label']) }}</span>
-                                <span class="ml-auto font-medium text-zinc-800 dark:text-zinc-100">{{ $segment['value'] }}</span>
-                            </div>
+                <h2 class="text-lg font-semibold">Sent to DD Management</h2>
+                <p class="mt-1 text-sm text-zinc-500">
+                    Contact messages, bug reports and feature requests are handled in DD Management. This shows what is still waiting here.
+                </p>
+                @unless($ddManagementConfigured)
+                    <p class="mt-3 border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-800 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-200">
+                        No API token is set (DD_MANAGEMENT_API_TOKEN), so new submissions are kept here until one is.
+                    </p>
+                @endunless
+                <table class="mt-4 w-full text-sm">
+                    <thead>
+                        <tr class="text-left text-xs uppercase tracking-wide text-zinc-500">
+                            <th class="py-2 font-medium">Form</th>
+                            <th class="py-2 text-right font-medium">Waiting</th>
+                            <th class="py-2 text-right font-medium">Failed</th>
+                            <th class="py-2 text-right font-medium">Sent</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-zinc-100 dark:divide-zinc-800">
+                        @foreach($outbox as $label => $counts)
+                            <tr>
+                                <td class="py-2 text-zinc-700 dark:text-zinc-200">{{ $label }}</td>
+                                <td class="py-2 text-right tabular-nums">{{ $counts['pending'] }}</td>
+                                <td class="py-2 text-right tabular-nums {{ $counts['failed'] > 0 ? 'font-semibold text-red-600' : '' }}">{{ $counts['failed'] }}</td>
+                                <td class="py-2 text-right tabular-nums">{{ $counts['sent'] }}</td>
+                            </tr>
                         @endforeach
-                    </div>
-                </div>
-            </div>
-
-            <div class="border border-zinc-200 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
-                <h2 class="text-lg font-semibold">Feature request distribution</h2>
-                <div class="mt-4 flex items-center gap-5">
-                    <div class="relative h-28 w-28 shrink-0 rounded-full" style="background: conic-gradient(#a78bfa 0 {{ $featureSegments[0]['percentage'] ?? 0 }}%, #f472b6 {{ $featureSegments[0]['percentage'] ?? 0 }}% {{ ($featureSegments[0]['percentage'] ?? 0) + ($featureSegments[1]['percentage'] ?? 0) }}%, #34d399 {{ ($featureSegments[0]['percentage'] ?? 0) + ($featureSegments[1]['percentage'] ?? 0) }}% {{ ($featureSegments[0]['percentage'] ?? 0) + ($featureSegments[1]['percentage'] ?? 0) + ($featureSegments[2]['percentage'] ?? 0) }}%, #22d3ee {{ ($featureSegments[0]['percentage'] ?? 0) + ($featureSegments[1]['percentage'] ?? 0) + ($featureSegments[2]['percentage'] ?? 0) }}% {{ ($featureSegments[0]['percentage'] ?? 0) + ($featureSegments[1]['percentage'] ?? 0) + ($featureSegments[2]['percentage'] ?? 0) + ($featureSegments[3]['percentage'] ?? 0) }}%, #fbbf24 {{ ($featureSegments[0]['percentage'] ?? 0) + ($featureSegments[1]['percentage'] ?? 0) + ($featureSegments[2]['percentage'] ?? 0) + ($featureSegments[3]['percentage'] ?? 0) }}% 100%);">
-                        <div class="absolute inset-3 rounded-full bg-white dark:bg-zinc-900"></div>
-                        <div class="absolute inset-0 flex items-center justify-center text-lg font-semibold">{{ array_sum($featureStatusCounts) }}</div>
-                    </div>
-                    <div class="space-y-2 text-sm">
-                        @foreach($featureSegments as $segment)
-                            <div class="flex items-center gap-2">
-                                <span class="h-2.5 w-2.5 rounded-full" style="background: {{ $segment['color'] }};"></span>
-                                <span class="capitalize text-zinc-600 dark:text-zinc-300">{{ str_replace('_', ' ', $segment['label']) }}</span>
-                                <span class="ml-auto font-medium text-zinc-800 dark:text-zinc-100">{{ $segment['value'] }}</span>
-                            </div>
-                        @endforeach
-                    </div>
-                </div>
+                    </tbody>
+                </table>
+                <p class="mt-3 text-xs text-zinc-500">Failed rows can be sent again with <code>php artisan submissions:deliver --failed</code> once the cause is fixed.</p>
             </div>
         </div>
     </div>

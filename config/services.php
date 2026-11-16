@@ -28,6 +28,18 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
 
+    /*
+    | DD Management API v1 (management.duodev.in): contact form, bug reports, feature requests and the blog.
+    | The token is a per-product service token (scopes blog:read, contact:write, feedback:read, feedback:write).
+    | Without a token, submissions wait in the local outbox and the blog stays hidden.
+    */
+    'dd_management' => [
+        'url' => env('DD_MANAGEMENT_API_URL', 'https://management.duodev.in/api/v1'),
+        'token' => env('DD_MANAGEMENT_API_TOKEN'),
+        'timeout' => (int) env('DD_MANAGEMENT_API_TIMEOUT', 5),
+        'blog_cache_seconds' => (int) env('DD_MANAGEMENT_BLOG_CACHE_SECONDS', 300),
+    ],
+
     'adsense' => [
         'enabled' => (bool) env('ADSENSE_ENABLED', false),
         'preview' => (bool) env('ADSENSE_PREVIEW', false),

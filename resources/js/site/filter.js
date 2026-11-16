@@ -71,3 +71,25 @@ export function initToolFilter() {
         apply();
     }
 }
+
+/**
+ * "Copy link" buttons (report status page): copy their data-copy-url and confirm on the button.
+ */
+export function initCopyButtons() {
+    document.querySelectorAll('[data-copy-url]').forEach((button) => {
+        button.addEventListener('click', async () => {
+            const label = button.textContent;
+
+            try {
+                await navigator.clipboard.writeText(button.dataset.copyUrl);
+                button.textContent = 'Copied';
+            } catch {
+                button.textContent = 'Select and copy the address';
+            }
+
+            window.setTimeout(() => {
+                button.textContent = label;
+            }, 2000);
+        });
+    });
+}

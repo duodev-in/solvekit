@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Services\DdManagement\DdManagementClient;
 use App\View\Components\Ads;
 use App\View\Components\AppLayout;
 use Illuminate\Support\Facades\Blade;
@@ -15,7 +16,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        $this->app->singleton(DdManagementClient::class, fn () => DdManagementClient::fromConfig());
     }
 
     /**

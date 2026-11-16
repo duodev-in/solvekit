@@ -3,13 +3,14 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreFeatureRequestRequest;
-use App\Services\SuperAdmin\FeatureRequestService;
+use App\Models\FeatureRequest;
+use App\Services\Submissions\SubmissionOutbox;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 
 class FeatureRequestController extends Controller
 {
-    public function __construct(private FeatureRequestService $featureRequestService) {}
+    public function __construct(private SubmissionOutbox $outbox) {}
 
     public function create(): View
     {
@@ -18,11 +19,12 @@ class FeatureRequestController extends Controller
 
     public function store(StoreFeatureRequestRequest $request): RedirectResponse
     {
-        $data = $request->validated();
-        $data['user_id'] = $request->user()?->id;
+        $featureRequest = new FeatureRequest($request->safe()->except('website') + $this->outbox->visitorContext($request) + ['user_id' => $request->user()?->id]);
+        $token = $featureRequest->issueStatusToken();
+        $featureRequest->save();
 
-        $this->featureRequestService->create($data);
+        $this->outbox->queue($featureRequest);
 
-        return redirect()->route('feature-request.create')->with('toast', ['type' => 'success', 'message' => 'Thanks for sharing that idea. The product team will review it shortly.']);
+        return redirect()->route('reports.show', $token)->with('reportCreated', true);
     }
 }

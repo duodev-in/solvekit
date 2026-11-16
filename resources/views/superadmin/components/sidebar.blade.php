@@ -17,15 +17,6 @@
         @can('view audit logs')
             <flux:sidebar.item icon="clipboard-document-list" href="{{ route('admin.audit-logs.index') }}" :current="request()->routeIs('admin.audit-logs.*')">Audit logs</flux:sidebar.item>
         @endcan
-        @can('manage feature requests')
-            <flux:sidebar.item icon="sparkles" href="{{ route('admin.feature-requests.index') }}" :current="request()->routeIs('admin.feature-requests.*')">Feature requests</flux:sidebar.item>
-        @endcan
-        @can('view bug reports')
-            <flux:sidebar.item icon="bug-ant" href="{{ route('admin.bug-reports.index') }}" :current="request()->routeIs('admin.bug-reports.*')">Bug reports</flux:sidebar.item>
-        @endcan
-        @can('view contact messages')
-            <flux:sidebar.item icon="envelope" href="{{ route('admin.contact-messages.index') }}" :current="request()->routeIs('admin.contact-messages.*')">Contact messages</flux:sidebar.item>
-        @endcan
     </flux:sidebar.nav>
 
     <flux:sidebar.spacer />

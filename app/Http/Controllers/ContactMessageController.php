@@ -3,13 +3,14 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreContactMessageRequest;
-use App\Services\SuperAdmin\ContactMessageService;
+use App\Models\ContactMessage;
+use App\Services\Submissions\SubmissionOutbox;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 
 class ContactMessageController extends Controller
 {
-    public function __construct(private ContactMessageService $contactMessageService) {}
+    public function __construct(private SubmissionOutbox $outbox) {}
 
     public function create(): View
     {
@@ -18,8 +19,10 @@ class ContactMessageController extends Controller
 
     public function store(StoreContactMessageRequest $request): RedirectResponse
     {
-        $this->contactMessageService->create($request->validated());
+        $message = ContactMessage::create($request->safe()->only(['name', 'email', 'subject', 'message']) + $this->outbox->visitorContext($request));
 
-        return redirect()->route('contact.create')->with('toast', ['type' => 'success', 'message' => 'Your message has been sent. We will get back to you soon.']);
+        $this->outbox->queue($message);
+
+        return redirect()->route('contact.create')->with('toast', ['type' => 'success', 'message' => 'Thank you. Your message was received and we will reply by email.']);
     }
 }

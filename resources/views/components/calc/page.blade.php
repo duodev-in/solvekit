@@ -168,6 +168,10 @@
                         @endforeach
                         <a href="{{ route($section['index']) }}" class="shrink-0 rounded-lg px-3 py-2 text-[13px] font-medium text-primary-700 hover:underline focus-visible:outline-2 focus-visible:outline-primary-600">All tools</a>
                     </nav>
+                    <a href="{{ route('report-bug.create', ['page' => '/'.request()->path()]) }}" class="inline-flex items-center gap-1.5 text-[13px] text-slate-500 hover:text-slate-800 focus-visible:outline-2 focus-visible:outline-primary-600">
+                        <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v3.75m0 3.75h.008M10.3 3.9L1.8 18.6A2 2 0 003.5 21.6h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg>
+                        Wrong answer? Report a problem with this calculator
+                    </a>
                     <x-ads type="display" placement="tool-sidebar" class="mt-auto hidden lg:block" />
                 </section>
             </div>
