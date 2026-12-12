@@ -5,7 +5,8 @@ namespace App\Models\Concerns;
 use Illuminate\Support\Str;
 
 /**
- * A bug report or feature request the visitor can follow on a private status page (/reports/{token}).
+ * A bug report or feature request the visitor followed on a private status page (/reports/{token}); since G-07
+ * that address redirects to the report on DD Help.
  * Only a hash of the page token is stored; DD Management's access key is stored encrypted.
  */
 trait HasReportStatusPage

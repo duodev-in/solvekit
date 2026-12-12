@@ -2,17 +2,17 @@
 
 namespace App\Models;
 
-use App\Contracts\DeliversToDdManagement;
 use App\Models\Concerns\HasDdManagementDelivery;
 use App\Models\Concerns\HasReportStatusPage;
-use App\Services\DdManagement\DdManagementClient;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
- * A feature request: saved here, then filed in DD Management as an anonymous feedback item of type "feature".
+ * A feature request sent from SolveKit's own form, filed in DD Management as an anonymous feedback item of type
+ * "feature". New ones are filed on DD Help (G-07); these rows stay as history and for the old
+ * /reports/{token} links, which now redirect to DD Help.
  */
-class FeatureRequest extends Model implements DeliversToDdManagement
+class FeatureRequest extends Model
 {
     use HasDdManagementDelivery, HasReportStatusPage;
 
@@ -53,27 +53,5 @@ class FeatureRequest extends Model implements DeliversToDdManagement
     public function displayTitle(): string
     {
         return (string) $this->title;
-    }
-
-    public function sendTo(DdManagementClient $client): void
-    {
-        $item = $client->createFeedback([
-            'type' => 'feature',
-            'title' => $this->title,
-            'description' => $this->description,
-            'use_case' => $this->use_case,
-            'importance' => $this->importance,
-            'requester_name' => $this->name,
-            'requester_email' => $this->email,
-            'website' => $this->honeypot,
-            'source_url' => $this->source_url,
-            'client_ip' => $this->client_ip,
-            'client_user_agent' => $this->client_user_agent,
-        ], (string) $this->idempotency_key);
-
-        $this->markDelivered((string) $item['id'], [
-            'reference' => $item['reference'] ?? null,
-            'access_key' => $item['access_key'] ?? null,
-        ]);
     }
 }

@@ -64,11 +64,11 @@ class AdsComponentTest extends TestCase
         }
     }
 
-    public function test_contact_and_feature_request_pages_do_not_render_ads(): void
+    public function test_the_contact_page_does_not_render_ads(): void
     {
         $this->enableAds();
 
-        foreach ([route('contact.create'), route('feature-request.create')] as $url) {
+        foreach ([route('contact.create')] as $url) {
             $response = $this->get($url);
 
             $response->assertOk();

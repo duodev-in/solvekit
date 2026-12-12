@@ -35,9 +35,10 @@
                     @if($footerShowsBlog)
                         <li><a href="{{ route('blog.index') }}" class="transition-colors duration-200 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600">Blog</a></li>
                     @endif
+                    <li><a href="{{ \App\Support\DdHelp::home() }}" class="transition-colors duration-200 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600">Help</a></li>
                     <li><a href="{{ route('contact.create') }}" class="transition-colors duration-200 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600">Contact us</a></li>
-                    <li><a href="{{ route('feature-request.create') }}" class="transition-colors duration-200 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600">Request a calculator</a></li>
-                    <li><a href="{{ route('report-bug.create') }}" class="transition-colors duration-200 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600">Report a bug</a></li>
+                    <li><a href="{{ \App\Support\DdHelp::feedback('feature') }}" class="transition-colors duration-200 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600">Request a calculator</a></li>
+                    <li><a href="{{ \App\Support\DdHelp::feedback('bug') }}" class="transition-colors duration-200 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600">Report a bug</a></li>
                 </ul>
             </nav>
         </div>

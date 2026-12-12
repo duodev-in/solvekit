@@ -4,9 +4,7 @@ namespace App\Http\Controllers\SuperAdmin;
 
 use App\Http\Controllers\Controller;
 use App\Models\AuditLog;
-use App\Models\BugReport;
 use App\Models\ContactMessage;
-use App\Models\FeatureRequest;
 use App\Models\SiteRating;
 use App\Models\User;
 use App\Services\DdManagement\DdManagementClient;
@@ -17,9 +15,8 @@ class DashboardController extends Controller
     public function __invoke(DdManagementClient $client): View
     {
         $outbox = collect([
+            // Bug reports and feature requests are filed on DD Help since G-07.
             'Contact messages' => ContactMessage::class,
-            'Bug reports' => BugReport::class,
-            'Feature requests' => FeatureRequest::class,
         ])->map(fn (string $model) => [
             'pending' => $model::query()->where('delivery_status', $model::DELIVERY_PENDING)->count(),
             'failed' => $model::query()->where('delivery_status', $model::DELIVERY_FAILED)->count(),

@@ -655,18 +655,6 @@
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://solvekit.duodev.in/report-a-bug</loc>
-        <lastmod>2026-10-10</lastmod>
-        <changefreq>yearly</changefreq>
-        <priority>0.5</priority>
-    </url>
-    <url>
-        <loc>https://solvekit.duodev.in/request-a-feature</loc>
-        <lastmod>2026-10-10</lastmod>
-        <changefreq>yearly</changefreq>
-        <priority>0.5</priority>
-    </url>
-    <url>
         <loc>https://solvekit.duodev.in/biology</loc>
         <lastmod>2026-10-15</lastmod>
         <changefreq>weekly</changefreq>

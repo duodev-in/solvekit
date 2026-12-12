@@ -40,6 +40,12 @@ return [
         'blog_cache_seconds' => (int) env('DD_MANAGEMENT_BLOG_CACHE_SECONDS', 300),
     ],
 
+    // DD Help (help.duodev.in): SolveKit's help home, bug reports and feature requests (G-07, DH-04).
+    'dd_help' => [
+        'url' => rtrim((string) env('DD_HELP_URL', 'https://help.duodev.in'), '/'),
+        'product' => env('DD_HELP_PRODUCT', 'solvekit'),
+    ],
+
     'adsense' => [
         'enabled' => (bool) env('ADSENSE_ENABLED', false),
         'preview' => (bool) env('ADSENSE_PREVIEW', false),
