@@ -385,8 +385,8 @@
                 <p class="mt-3 text-base leading-7 text-slate-300">Tell us. Every request and bug report is reviewed by the SolveKit team.</p>
             </div>
             <div class="flex flex-col gap-3 sm:flex-row">
-                <a href="{{ route('feature-request.create') }}" class="inline-flex items-center justify-center rounded-lg bg-primary-600 px-5 py-3 text-sm font-semibold text-white transition-colors duration-200 hover:bg-primary-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">Request a calculator</a>
-                <a href="{{ route('report-bug.create') }}" class="inline-flex items-center justify-center rounded-lg border border-slate-600 px-5 py-3 text-sm font-semibold text-white transition-colors duration-200 hover:border-slate-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">Report a bug</a>
+                <a href="{{ \App\Support\DdHelp::feedback('feature') }}" class="inline-flex items-center justify-center rounded-lg bg-primary-600 px-5 py-3 text-sm font-semibold text-white transition-colors duration-200 hover:bg-primary-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">Request a calculator</a>
+                <a href="{{ \App\Support\DdHelp::feedback('bug') }}" class="inline-flex items-center justify-center rounded-lg border border-slate-600 px-5 py-3 text-sm font-semibold text-white transition-colors duration-200 hover:border-slate-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">Report a bug</a>
                 <a href="{{ route('contact.create') }}" class="inline-flex items-center justify-center rounded-lg px-5 py-3 text-sm font-semibold text-slate-200 transition-colors duration-200 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">Contact us</a>
             </div>
         </div>

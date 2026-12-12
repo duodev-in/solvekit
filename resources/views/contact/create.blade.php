@@ -5,13 +5,13 @@
     lede="Questions, partnerships or anything else. We reply by email."
 >
     <div class="mb-6 grid gap-3 sm:grid-cols-2">
-        <a href="{{ route('report-bug.create') }}" class="home-card rounded-xl border border-slate-200 bg-white p-4">
+        <a href="{{ \App\Support\DdHelp::feedback('bug') }}" class="home-card rounded-xl border border-slate-200 bg-white p-4">
             <p class="text-sm font-semibold text-slate-900">Found a wrong answer?</p>
-            <p class="mt-0.5 text-[13px] text-slate-600">Report a bug and follow the fix on a private page.</p>
+            <p class="mt-0.5 text-[13px] text-slate-600">Report a bug on DD Help, our help centre, and follow the fix there.</p>
         </a>
-        <a href="{{ route('feature-request.create') }}" class="home-card rounded-xl border border-slate-200 bg-white p-4">
+        <a href="{{ \App\Support\DdHelp::feedback('feature') }}" class="home-card rounded-xl border border-slate-200 bg-white p-4">
             <p class="text-sm font-semibold text-slate-900">Missing a calculator?</p>
-            <p class="mt-0.5 text-[13px] text-slate-600">Request it and follow your request.</p>
+            <p class="mt-0.5 text-[13px] text-slate-600">Request it on DD Help and follow your request.</p>
         </a>
     </div>
 

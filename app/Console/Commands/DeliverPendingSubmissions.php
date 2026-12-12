@@ -3,9 +3,7 @@
 namespace App\Console\Commands;
 
 use App\Jobs\DeliverToDdManagement;
-use App\Models\BugReport;
 use App\Models\ContactMessage;
-use App\Models\FeatureRequest;
 use App\Services\DdManagement\DdManagementClient;
 use Illuminate\Console\Command;
 use Illuminate\Database\Eloquent\Model;
@@ -13,7 +11,8 @@ use Illuminate\Database\Eloquent\Model;
 /**
  * Queues outbox rows that are still waiting: those saved while no API token was set, and any whose
  * job was lost. With --failed it also retries rows that failed (after fixing the cause).
- * Scheduled every ten minutes in routes/console.php.
+ * Scheduled every ten minutes in routes/console.php. Bug reports and feature requests are filed on
+ * DD Help since G-07; their old rows are not sent any more.
  */
 class DeliverPendingSubmissions extends Command
 {
@@ -21,7 +20,7 @@ class DeliverPendingSubmissions extends Command
         {--failed : Also retry submissions that failed}
         {--older-than=10 : Only rows created at least this many minutes ago (0 for all)}';
 
-    protected $description = 'Send waiting contact messages, bug reports and feature requests to DD Management';
+    protected $description = 'Send waiting contact messages to DD Management';
 
     public function handle(DdManagementClient $client): int
     {
@@ -35,7 +34,7 @@ class DeliverPendingSubmissions extends Command
         $cutoff = now()->subMinutes(max(0, (int) $this->option('older-than')));
         $queued = 0;
 
-        foreach ([ContactMessage::class, BugReport::class, FeatureRequest::class] as $modelClass) {
+        foreach ([ContactMessage::class] as $modelClass) {
             $modelClass::query()
                 ->whereIn('delivery_status', $statuses)
                 ->where('created_at', '<=', $cutoff)

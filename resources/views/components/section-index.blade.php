@@ -105,7 +105,7 @@
                 <p class="mt-1 text-sm text-slate-600">Try fewer words, or use the search at the top of the page to look across every subject.</p>
                 <div class="mt-4 flex flex-wrap justify-center gap-3">
                     <button type="button" data-filter-clear class="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 hover:border-slate-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600">Clear filter</button>
-                    <a href="{{ route('feature-request.create') }}" class="rounded-lg bg-primary-600 px-4 py-2 text-sm font-semibold text-white hover:bg-primary-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600">Request a calculator</a>
+                    <a href="{{ \App\Support\DdHelp::feedback('feature') }}" class="rounded-lg bg-primary-600 px-4 py-2 text-sm font-semibold text-white hover:bg-primary-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600">Request a calculator</a>
                 </div>
             </div>
         </div>

@@ -17,7 +17,7 @@
     id="{{ $id }}"
     data-tool-search
     data-index-url="{{ route('search.index', [], false) }}"
-    data-request-url="{{ route('feature-request.create') }}"
+    data-request-url="{{ \App\Support\DdHelp::feedback('feature') }}"
     {{ $attributes->class(['relative']) }}
 >
     <label for="{{ $id }}-input" class="sr-only">{{ $label }}</label>

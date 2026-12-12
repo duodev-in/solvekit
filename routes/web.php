@@ -6,9 +6,9 @@ use App\Http\Controllers\ChemistryController;
 use App\Http\Controllers\ConstructionController;
 use App\Http\Controllers\ContactMessageController;
 use App\Http\Controllers\ConversionController;
+use App\Http\Controllers\DdHelpRedirectController;
 use App\Http\Controllers\EcologyController;
 use App\Http\Controllers\EverydayController;
-use App\Http\Controllers\FeatureRequestController;
 use App\Http\Controllers\FinanceController;
 use App\Http\Controllers\FoodController;
 use App\Http\Controllers\HealthController;
@@ -16,8 +16,6 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\MathController;
 use App\Http\Controllers\OtherController;
 use App\Http\Controllers\PhysicsController;
-use App\Http\Controllers\ReportBugController;
-use App\Http\Controllers\ReportStatusController;
 use App\Http\Controllers\SearchIndexController;
 use App\Http\Controllers\SiteRatingController;
 use App\Http\Controllers\SportsController;
@@ -90,16 +88,14 @@ Route::get('/blog/sitemap.xml', [BlogController::class, 'sitemap'])->name('blog.
 Route::get('/blog/feed', [BlogController::class, 'feed'])->name('blog.feed');
 Route::get('/blog/{slug}', [BlogController::class, 'show'])->where('slug', '[A-Za-z0-9_-]{1,255}')->name('blog.show');
 
-Route::get('/reports/{token}', [ReportStatusController::class, 'show'])->name('reports.show');
-Route::post('/reports/{token}/comments', [ReportStatusController::class, 'comment'])->middleware('throttle:5,1')->name('reports.comments.store');
+// Bug reports and feature requests live in DD Help (G-07): the old pages redirect there.
+Route::get('/reports/{token}', [DdHelpRedirectController::class, 'report'])->name('reports.show');
 
 Route::post('/ratings', [SiteRatingController::class, 'store'])->middleware('throttle:6,1')->name('ratings.store');
 Route::post('/ratings/{rating}/comment', [SiteRatingController::class, 'comment'])->whereNumber('rating')->middleware('throttle:6,1')->name('ratings.comment');
 
-Route::get('/report-a-bug', [ReportBugController::class, 'create'])->name('report-bug.create');
-Route::post('/report-a-bug', [ReportBugController::class, 'store'])->middleware('throttle:5,1')->name('report-bug.store');
-Route::get('/request-a-feature', [FeatureRequestController::class, 'create'])->name('feature-request.create');
-Route::post('/request-a-feature', [FeatureRequestController::class, 'store'])->middleware('throttle:5,1')->name('feature-request.store');
+Route::get('/report-a-bug', [DdHelpRedirectController::class, 'bugReport'])->name('report-bug.create');
+Route::get('/request-a-feature', [DdHelpRedirectController::class, 'featureRequest'])->name('feature-request.create');
 Route::get('/contact', [ContactMessageController::class, 'create'])->name('contact.create');
 Route::post('/contact', [ContactMessageController::class, 'store'])->middleware('throttle:5,1')->name('contact.store');
 

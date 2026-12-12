@@ -14,7 +14,7 @@ use Throwable;
 
 /**
  * DD Management API v1 client, server side only (docs: dd-management docs/api/AI_AGENT_GUIDE.md).
- * Used for the contact form, bug reports, feature requests and the blog.
+ * Used for the contact form and the blog. Bug reports and feature requests moved to DD Help (G-07).
  */
 class DdManagementClient
 {
@@ -52,49 +52,6 @@ class DdManagementClient
     public function submitContact(array $fields, string $idempotencyKey): array
     {
         return $this->send('post', '/contact-submissions', $this->withoutEmpty($fields), ['Idempotency-Key' => $idempotencyKey])['data'];
-    }
-
-    /**
-     * File a bug report or feature request. For an anonymous visitor the answer carries `access_key`, once.
-     *
-     * @param  array<string, mixed>  $fields
-     * @return array<string, mixed>
-     */
-    public function createFeedback(array $fields, string $idempotencyKey): array
-    {
-        return $this->send('post', '/feedback', $this->withoutEmpty($fields), ['Idempotency-Key' => $idempotencyKey])['data'];
-    }
-
-    /**
-     * An anonymous item with its public conversation, or null when it cannot be read.
-     *
-     * @return array<string, mixed>|null
-     */
-    public function feedbackItem(string $reference, string $accessKey): ?array
-    {
-        try {
-            return $this->send('get', '/feedback/'.rawurlencode($reference), [], ['Feedback-Access-Key' => $accessKey])['data'];
-        } catch (DdManagementException $e) {
-            if ($e->errorCode === 'not_found') {
-                return null;
-            }
-
-            throw $e;
-        }
-    }
-
-    /**
-     * A reporter comment on an anonymous item. It never changes the item's status.
-     *
-     * @param  array{message: string, author_name?: string|null}  $fields
-     * @return array<string, mixed>
-     */
-    public function commentOnFeedback(string $reference, string $accessKey, array $fields, string $idempotencyKey): array
-    {
-        return $this->send('post', '/feedback/'.rawurlencode($reference).'/comments', $this->withoutEmpty($fields), [
-            'Idempotency-Key' => $idempotencyKey,
-            'Feedback-Access-Key' => $accessKey,
-        ])['data'];
     }
 
     /**
