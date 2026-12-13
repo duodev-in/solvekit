@@ -4,6 +4,32 @@ Tasks for the next production deployment of SolveKit (`solvekit.duodev.in`), its
 
 **Audience:** the operator who runs the deployment on the production server (`ssh oracle-prod`). Follow `/opt/docker/AGENTS.md` and `/opt/docker/apps/SERVER_SETUP.md` on the server; where they disagree with this file, stop and ask the owner.
 
+## Deployment status (2026-12-13)
+
+| Section | State |
+|---|---|
+| §3 Set up SolveKit in DD Management | **Done** (token `solvekit-web production` trimmed to `blog:read`, `contact:write` on 2026-12-13) |
+| §4 Deploy SolveKit | **Done, deployed 2026-12-13**: `23c3c42` → `7d4b16a` (DD Help Release 6, step R6-11) |
+| §5 Legal pages on legal.duodev.in | **Not done** (pending) |
+| §6 `LEGAL_*_URL` in SolveKit | **Not done** (pending, after §5) |
+
+Recorded from the Release 6 handoff (`dd-idp/docs/runbooks/RELEASE6_DEPLOY_SUMMARY_2026-12-13.md`; detailed log in
+the server's `/opt/docker/apps/DEPLOYMENT_TASKS.md` §18.17). What was done on 2026-12-13:
+
+- **DD Apps product** (owner decision): SolveKit was added to dd-apps as a product, id
+  `01a26c24-6808-70f2-8b8f-c37bbbe4098c`, type individual, website `https://solvekit.duodev.in`, **no OAuth client**
+  (SolveKit has no sign-in).
+- **DD Help:** products refreshed from DD Apps; SolveKit's DD Help product slug set to `solvekit`, so the bug and
+  feature forms open with SolveKit pre-selected.
+- **`.env`:** `DD_HELP_URL` and `DD_HELP_PRODUCT=solvekit` added.
+- **Server checkout:** `git config core.fileMode false` in `/opt/docker/apps/solvekit/src`, because the working tree
+  showed mode-only changes.
+- **DD Management token** `solvekit-web production`: scopes trimmed to `blog:read` and `contact:write` (the
+  `feedback:*` scopes were removed).
+- **Redirects:** `/report-a-bug` and `/request-a-feature` answer 301 to DD Help with SolveKit pre-selected.
+- Server-side checks of §4.3 passed. Still to do in a signed-in browser: send a test contact message (§4.3 step 5).
+- Backups of this step (with a dd_apps dump): `/opt/docker/deploy/solvekit-r6-20261213/` on the server.
+
 ## 1. Production status
 
 Checked read-only on 2026-11-16. Nothing on the server was changed.
@@ -42,6 +68,8 @@ No new Composer or npm packages. Two migrations, one new scheduled command, one 
 
 ## 3. Set up SolveKit in DD Management
 
+**Done** (state 2026-12-13): the token exists; its scopes were trimmed to `blog:read`, `contact:write` on 2026-12-13.
+
 Do this before deploying, or right after: until a token is set, SolveKit keeps every form submission in its outbox and hides the blog, so nothing is lost either way.
 
 1. **Product** (a DD Management super-admin, **Products** page): create **SolveKit** with
@@ -66,7 +94,7 @@ Do this before deploying, or right after: until a token is set, SolveKit keeps e
 
 ## 4. Deploy SolveKit
 
-Release commit: `________` (fill in once the release is pushed to `origin/main`; at the time of writing the changes were not yet committed).
+Release commit: `7d4b16a` (`main`). **Done: deployed 2026-12-13** (from `23c3c42`).
 
 ### 4.1 Before you start
 
@@ -146,6 +174,8 @@ Rolling back the migrations drops `site_ratings` and the outbox columns, so rati
 
 ## 5. Publish the legal pages on legal.duodev.in
 
+**Not done yet** (2026-12-13).
+
 The texts are drafts written from what the application does. **The owner must review them before they are published.** A published version on the legal site cannot be edited or deleted.
 
 ### 5.1 Files
@@ -195,6 +225,8 @@ For each of the four files, signed in to `https://legal.duodev.in/admin` as staf
 Then check each URL in the table in 5.1 returns 200.
 
 ## 6. Turn on the legal links in SolveKit
+
+**Not done yet** (2026-12-13; waits for section 5).
 
 Do this only after the four pages in section 5 are live. Until then the footer shows no legal links, by design.
 
